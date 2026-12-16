@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM투자인베스트 | 주식 전문 투자 파트너</title>
+<meta name="description" content="SM투자인베스트는 주식 시장에서 축적한 경험으로 고객의 자산을 책임 있게 운용하는 투자 전문 회사입니다.">
+<meta property="og:title" content="SM투자인베스트 | 주식 전문 투자 파트너">
+<meta property="og:description" content="주식 시장에서 축적한 경험으로 고객의 자산을 책임 있게 운용합니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#0b1b33;
+    --navy-soft:#12294a;
+    --ink:#0f172a;
+    --muted:#5b6b83;
+    --line:#e3e9f2;
+    --bg:#ffffff;
+    --bg-soft:#f6f8fb;
+    --gold:#b8964f;
+    --gold-soft:#f4efe2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:17px;color:var(--navy);}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted);font-weight:600;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-call{
+    background:var(--navy);color:#fff;border-radius:999px;
+    padding:10px 18px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  }
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(960px 560px at 50% 120%, rgba(255,201,102,.52), transparent 70%),
+      radial-gradient(680px 380px at 14% 2%, rgba(255,42,140,.26), transparent 64%),
+      radial-gradient(560px 320px at 86% -4%, rgba(255,206,120,.24), transparent 62%),
+      radial-gradient(760px 420px at 94% 58%, rgba(255,150,50,.26), transparent 66%),
+      linear-gradient(180deg,#0a0620 0%,#160c30 42%,#20113a 66%,#08030f 100%);
+    color:#fff;padding:96px 0 96px;position:relative;overflow:hidden;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,0) 78%);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,0) 78%);
+    pointer-events:none;
+  }
+  .hero:after{
+    content:"";position:absolute;left:50%;bottom:-40%;width:1200px;height:1000px;
+    transform:translateX(-50%);
+    background:conic-gradient(from 200deg at 50% 100%,
+      rgba(255,214,140,0) 0deg,
+      rgba(255,214,140,.16) 24deg,
+      rgba(255,214,140,0) 46deg,
+      rgba(255,214,140,.12) 68deg,
+      rgba(255,214,140,0) 90deg);
+    filter:blur(10px);pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:3;}
+  .skyline{
+    position:absolute;left:0;right:0;bottom:0;width:100%;height:min(300px,42%);
+    z-index:1;pointer-events:none;opacity:.85;
+  }
+  .neon-dots{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(2.2px 2.2px at 12% 32%, rgba(255,214,120,.95), transparent 60%),
+      radial-gradient(2px 2px at 28% 18%, rgba(255,232,170,.9), transparent 60%),
+      radial-gradient(1.8px 1.8px at 44% 44%, rgba(255,196,90,.85), transparent 60%),
+      radial-gradient(2.2px 2.2px at 63% 22%, rgba(255,224,150,.9), transparent 60%),
+      radial-gradient(1.8px 1.8px at 76% 38%, rgba(255,120,190,.7), transparent 60%),
+      radial-gradient(2px 2px at 88% 16%, rgba(255,236,190,.85), transparent 60%),
+      radial-gradient(1.6px 1.6px at 52% 12%, rgba(255,255,255,.75), transparent 60%);
+    opacity:.8;animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.45;}to{opacity:.9;}}
+  .hero-chart{
+    position:absolute;right:-40px;bottom:120px;width:min(720px,70%);height:auto;
+    opacity:.55;pointer-events:none;z-index:2;
+  }
+  .hero-chart path.line{
+    fill:none;stroke:url(#goldline);stroke-width:2.6;
+    stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:draw 2.8s ease-out forwards .25s;
+    filter:drop-shadow(0 0 6px rgba(255,180,90,.55));
+  }
+  .hero-chart path.area{fill:url(#goldfade);opacity:.5;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chart path.line{animation:none;stroke-dashoffset:0;}
+    .neon-dots{animation:none;}
+  }
+  @media(max-width:760px){
+    .hero-chart{width:140%;right:-32%;opacity:.35;bottom:110px;}
+    .skyline{height:180px;opacity:.7;}
+  }
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;
+    color:#ffd27a;border:1px solid rgba(255,120,190,.55);border-radius:999px;
+    padding:7px 15px;margin-bottom:22px;background:rgba(255,42,140,.10);
+    box-shadow:0 0 22px rgba(255,60,150,.30), inset 0 0 14px rgba(255,180,90,.18);
+  }
+  .hero h1{
+    font-size:clamp(30px,4.4vw,50px);line-height:1.24;margin:0 0 18px;
+    letter-spacing:-.03em;font-weight:800;max-width:16em;
+  }
+  .hero p{color:#c8d3e4;font-size:clamp(15px,1.6vw,17px);margin:0 0 34px;max-width:38em;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:10px;padding:14px 22px;font-size:14.5px;font-weight:700;
+  }
+  .btn-gold{background:var(--gold);color:#231a06;}
+  .btn-line{border:1px solid rgba(255,255,255,.35);color:#fff;}
+
+  /* strip */
+  .strip{
+    background:linear-gradient(180deg,#f7f9fc,#eef3f9);
+    border-bottom:1px solid var(--line);
+  }
+  .strip-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:26px 0;
+  }
+  .strip-item{padding:6px 18px;border-left:1px solid var(--line);}
+  .strip-item:first-child{border-left:none;padding-left:0;}
+  .strip-item b{display:block;font-size:16px;color:var(--navy);letter-spacing:-.02em;}
+  .strip-item span{font-size:12.5px;color:var(--muted);}
+
+  /* section */
+  section{padding:84px 0;position:relative;}
+  #philosophy{
+    background:
+      radial-gradient(720px 320px at 100% 0%, rgba(184,150,79,.10), transparent 60%),
+      radial-gradient(620px 300px at 0% 100%, rgba(18,41,74,.06), transparent 60%),
+      #fff;
+  }
+  .sec-head{margin-bottom:38px;}
+  .sec-head h2{
+    font-size:clamp(23px,2.6vw,32px);letter-spacing:-.03em;margin:0 0 10px;color:var(--navy);
+  }
+  .sec-head p{margin:0;color:var(--muted);font-size:15px;}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .card{
+    border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff;
+    transition:.2s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,27,51,.08);}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:9px;background:var(--gold-soft);
+    color:#7a6023;font-weight:800;font-size:13px;margin-bottom:14px;
+  }
+  .card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;color:var(--navy);}
+  .card p{margin:0;font-size:14px;color:var(--muted);}
+
+  .process{
+    background:
+      radial-gradient(700px 320px at 10% 0%, rgba(184,150,79,.09), transparent 62%),
+      linear-gradient(180deg,#f7f9fc,#f1f5fa);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;}
+  .step:before{
+    counter-increment:step;content:"0" counter(step);
+    font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em;
+  }
+  .step h3{margin:8px 0 6px;font-size:15.5px;color:var(--navy);}
+  .step p{margin:0;font-size:13.5px;color:var(--muted);}
+
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;}
+  .about-grid h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin:0 0 16px;color:var(--navy);}
+  .about-grid p{color:var(--muted);font-size:15px;margin:0 0 14px;}
+  .about-box{
+    background:linear-gradient(160deg,var(--navy),var(--navy-soft));
+    border-radius:18px;padding:32px;color:#fff;
+  }
+  .about-box b{display:block;font-size:13px;color:var(--gold);letter-spacing:.1em;margin-bottom:14px;}
+  .about-box ul{margin:0;padding-left:18px;color:#cfd9e8;font-size:14.5px;}
+  .about-box li{margin-bottom:10px;}
+
+  /* contact */
+  .contact{background:var(--navy);color:#fff;}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .contact h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.03em;margin:0 0 14px;}
+  .contact p{color:#c8d3e4;font-size:15px;margin:0 0 22px;}
+  .contact-info{font-size:14.5px;color:#c8d3e4;line-height:2;}
+  .contact-info a{color:#fff;font-weight:700;}
+  .form-card{background:#fff;border-radius:18px;padding:26px;color:var(--ink);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+  .field input{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    font-size:14.5px;font-family:inherit;background:#fff;color:var(--ink);
+  }
+  .field input:focus{outline:2px solid rgba(184,150,79,.45);outline-offset:1px;}
+  .consent{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 14px;}
+  .consent label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;}
+  .consent input{margin-top:2px;width:15px;height:15px;accent-color:var(--gold);flex:none;}
+  .submit{
+    width:100%;border:none;border-radius:10px;background:var(--gold);color:#231a06;
+    padding:14px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;
+  }
+  .submit:disabled{opacity:.6;cursor:default;}
+  .form-status{display:none;margin-top:12px;padding:11px;border-radius:9px;font-size:13px;font-weight:700;text-align:center;}
+
+  /* footer */
+  footer{background:#081426;color:#8a9bb5;font-size:12.5px;padding:34px 0 90px;}
+  .foot-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+  .foot-logo{color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;}
+  footer p{margin:2px 0;}
+
+  /* mobile call bar */
+  .callbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    display:none;gap:8px;padding:10px 12px;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);
+  }
+  .callbar a{
+    flex:1;text-align:center;padding:13px 8px;border-radius:10px;font-size:14px;font-weight:800;
+  }
+  .callbar .ghost{border:1px solid var(--line);color:var(--navy);}
+  .callbar .solid{background:var(--navy);color:#fff;}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .strip-grid{grid-template-columns:repeat(2,1fr);gap:16px 0;}
+    .strip-item:nth-child(3){border-left:none;padding-left:0;}
+    .cards,.steps{grid-template-columns:1fr 1fr;}
+    .about-grid,.contact .wrap{grid-template-columns:1fr;gap:28px;}
+  }
+  @media(max-width:600px){
+    .hero{padding:64px 0 56px;}
+    section{padding:60px 0;}
+    .cards,.steps{grid-template-columns:1fr;}
+    .callbar{display:flex;}
+    footer{padding-bottom:100px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">SM<span>투자인베스트</span></div>
+    <nav class="nav-links">
+      <a href="#philosophy">투자철학</a>
+      <a href="#process">운용프로세스</a>
+      <a href="#about">회사소개</a>
+      <a href="#contact">상담문의</a>
+    </nav>
+    <a class="nav-call" href="tel:010-7377-8885">010-7377-8885</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="neon-dots"></div>
+  <svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio=" none" aria-hidden="true">
+    <defs>
+      <linearGradient id="bld1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#241447"/><stop offset="100%" stop-color="#08030f"/>
+      </linearGradient>
+      <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#331a56"/><stop offset="100%" stop-color="#0a0416"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#bld2)">
+      <rect x="40" y="150" width="80" height="150" rx="3"/>
+      <rect x="150" y="110" width="60" height="190" rx="3"/>
+      <rect x="232" y="170" width="95" height="130" rx="3"/>
+      <rect x="352" y="90" width="70" height="210" rx="3"/>
+      <rect x="446" y="150" width="52" height="150" rx="3"/>
+      <rect x="1040" y="120" width="76" height="180" rx="3"/>
+      <rect x="1140" y="165" width="92" height="135" rx="3"/>
+      <rect x="1258" y="105" width="64" height="195" rx="3"/>
+      <rect x="1346" y="160" width="70" height="140" rx="3"/>
+    </g>
+    <g fill="url(#bld1)">
+      <rect x="520" y="185" width="120" height="115" rx="3"/>
+      <rect x="666" y="140" width="90" height="160" rx="3"/>
+      <rect x="784" y="200" width="130" height="100" rx="3"/>
+      <rect x="940" y="175" width="76" height="125" rx="3"/>
+    </g>
+    <g fill="rgba(255,214,130,.85)">
+      <rect x="58" y="170" width="6" height="6"/><rect x="76" y="190" width="6" height="6"/>
+      <rect x="94" y="170" width="6" height="6"/><rect x="163" y="130" width="6" height="6"/>
+      <rect x="181" y="156" width="6" height="6"/><rect x="199" y="130" width="6" height="6"/>
+      <rect x="250" y="192" width="6" height="6"/><rect x="286" y="214" width="6" height="6"/>
+      <rect x="368" y="112" width="6" height="6"/><rect x="396" y="140" width="6" height="6"/>
+      <rect x="459" y="172" width="6" height="6"/><rect x="1054" y="142" width="6" height="6"/>
+      <rect x="1086" y="168" width="6" height="6"/><rect x="1156" y="188" width="6" height="6"/>
+      <rect x="1272" y="128" width="6" height="6"/><rect x="1300" y="154" width="6" height="6"/>
+    </g>
+    <g fill="rgba(255,236,190,.6)">
+      <rect x="536" y="206" width="6" height="6"/><rect x="572" y="230" width="6" height="6"/>
+      <rect x="682" y="162" width="6" height="6"/><rect x="716" y="188" width="6" height="6"/>
+      <rect x="800" y="220" width="6" height="6"/><rect x="860" y="244" width="6" height="6"/>
+      <rect x="956" y="196" width="6" height="6"/>
+    </g>
+    <g fill="rgba(255,120,190,.65)">
+      <rect x="1362" y="182" width="6" height="6"/><rect x="1392" y="206" width="6" height="6"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">STOCK INVESTMENT PARTNER</span>
+    <h1>시장을 읽는 힘,<br>자산을 지키는 책임.</h1>
+    <p>SM투자인베스트는 주식 시장에서 쌓아 온 경험과 원칙으로 고객의 소중한 자산을 운용합니다. 검증되지 않은 기대보다, 설명할 수 있는 투자를 지향합니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#contact">상담 신청하기</a>
+      <a class="btn btn-line" href="tel:010-7377-8885">전화 상담 010-7377-8885</a>
+    </div>
+    <svg class="hero-chart" viewBox="0 0 640 260" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffb347" stop-opacity=".35"/>
+          <stop offset="45%" stop-color="#ffe6a8" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#ffc857" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="goldfade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b8964f" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#b8964f" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="area" d="M0,232 L60,214 L120,222 L180,188 L240,196 L300,150 L360,166 L420,116 L480,132 L540,84 L600,96 L640,60 L640,260 L0,260 Z"/>
+      <path class="line" d="M0,232 L60,214 L120,222 L180,188 L240,196 L300,150 L360,166 L420,116 L480,132 L540,84 L600,96 L640,60"/>
+    </svg>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap strip-grid">
+    <div class="strip-item"><b>주식 전문 운용</b><span>국내·해외 주식 포트폴리오</span></div>
+    <div class="strip-item"><b>리스크 우선</b><span>손실 관리부터 설계</span></div>
+    <div class="strip-item"><b>투명한 보고</b><span>운용 현황 정기 안내</span></div>
+    <div class="strip-item"><b>1:1 상담</b><span>고객별 맞춤 설계</span></div>
+  </div>
+</div>
+
+<section id="philosophy">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>투자 철학</h2>
+      <p>수익보다 먼저 생각하는 세 가지 원칙이 있습니다.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>설명할 수 있는 투자</h3>
+        <p>왜 사고 왜 파는지 근거를 남깁니다. 근거 없는 기대에 자산을 걸지 않습니다.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>손실을 먼저 관리</h3>
+        <p>얼마를 벌지보다 얼마까지 잃지 않을지를 먼저 정합니다. 리스크 한도가 수익의 크기를 결정합니다.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>오래 가는 운용</h3>
+        <p>한 번의 큰 수익보다 반복되는 꾸준함을 택합니다. 검증된 원칙을 시장 상황에 맞춰 조정합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>운용 프로세스</h2>
+      <p>상담부터 사후 관리까지 네 단계로 진행됩니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>상담·진단</h3>
+        <p>투자 목적과 기간, 감내 가능한 위험을 먼저 확인합니다.</p>
+      </div>
+      <div class="step">
+        <h3>전략 설계</h3>
+        <p>목적에 맞는 주식 포트폴리오와 진입·이탈 기준을 세웁니다.</p>
+      </div>
+      <div class="step">
+        <h3>운용·조정</h3>
+        <p>시장 상황에 따라 비중을 조정하고, 판단의 근거를 남깁니다.</p>
+      </div>
+      <div class="step">
+        <h3>성과 보고</h3>
+        <p>운용 현황과 성과를 정기적으로 정리해 안내드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>SM투자인베스트</h2>
+      <p>SM투자인베스트는 주식 시장을 중심으로 고객의 자산을 운용하는 투자 전문 회사입니다. 개인의 투자 목적과 위험 성향이 다르다는 점을 먼저 인정하고, 그에 맞는 전략을 설계합니다.</p>
+      <p>화려한 예측보다 지킬 수 있는 원칙을 앞세웁니다. 판단의 근거를 고객에게 그대로 설명하고, 그 설명이 유지되는 동안에만 같은 방향으로 운용합니다.</p>
+    </div>
+    <div class="about-box">
+      <b>WHY SM</b>
+      <ul>
+        <li>고객별 목표에 맞춘 주식 포트폴리오 설계</li>
+        <li>손실 한도를 먼저 정하는 리스크 관리</li>
+        <li>운용 근거와 성과를 투명하게 보고</li>
+        <li>상담부터 사후 관리까지 한 사람이 책임</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>상담 문의</h2>
+      <p>성함과 연락처만 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
+      <div class="contact-info">
+        전화 <a href="tel:010-7377-8885">010-7377-8885</a><br>
+        상담 시간 평일 09:00 – 18:00<br>
+        대구 수성구 알파시티1로4길 22<br>수성엘센트로 알파동 607호
+      </div>
+    </div>
+    <div class="form-card">
+      <form id="lead-form" novalidate>
+        <div class="field">
+          <label for="name">성함</label>
+          <input id="name" type="text" placeholder="예: 홍길동" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input id="phone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel">
+        </div>
+        <div class="consent">
+          <label>
+            <input id="agree-privacy" type="checkbox">
+            <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다. (수집항목: 성함, 연락처 / 이용목적: 상담 및 안내 / 보유기간: 상담 완료 후 6개월)</span>
+          </label>
+        </div>
+        <div id="form-status" class="form-status"></div>
+        <button id="submit-btn" class="submit" type="submit">상담 신청하기</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo">SM투자인베스트</div>
+      <div>대표 상담 010-7377-8885</div>
+    </div>
+    <p>대구 수성구 알파시티1로4길 22 수성엘센트로 알파동 607호 · 대표 상담 010-7377-8885</p>
+    <p>※ 투자에는 원금 손실의 위험이 있으며, 과거의 성과가 미래의 수익을 보장하지 않습니다.</p>
+    <p>© SM투자인베스트. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="ghost" href="#contact">상담 신청</a>
+  <a class="solid" href="tel:010-7377-8885">전화 상담 010-7377-8885</a>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById("lead-form");
+  var btn = document.getElementById("submit-btn");
+  var statusEl = document.getElementById("form-status");
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var agree = document.getElementById("agree-privacy").checked;
+
+    function show(msg, ok){
+      statusEl.style.display = "block";
+      statusEl.style.background = ok ? "#f0f7f2" : "#f6f1e6";
+      statusEl.style.color = ok ? "#1f6b45" : "#7a6023";
+      statusEl.textContent = msg;
+    }
+
+    if (!name || !phone) { show("성함과 연락처를 입력해 주세요.", false); return; }
+    if (!agree) { show("개인정보 수집·이용에 동의해 주세요.", false); return; }
+
+    btn.disabled = true;
+    btn.textContent = "접수 중...";
+    statusEl.style.display = "none";
+
+    try {
+      var res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: "b2c5edda-c4e2-4a4f-b8c8-d9fa30a01c6b",
+          subject: "[SM투자인베스트 상담신청] " + name,
+          from_name: "SM투자인베스트",
+          성함: name,
+          연락처: phone,
+          개인정보_수집이용_동의: "동의함",
+          접수시각: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })
+        })
+      });
+      var data = await res.json();
+      if (data && data.success) {
+        show("상담 신청이 접수되었습니다. 담당자가 곧 연락드리겠습니다.", true);
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("agree-privacy").checked = false;
+      } else {
+        throw new Error((data && data.message) || "접수 실패");
+      }
+    } catch (err) {
+      show("접수 중 문제가 생겼습니다. 전화(010-7377-8885)로 문의해 주세요.", false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "상담 신청하기";
+    }
+  });
+})();
+</script>
+</body>
+</html>
