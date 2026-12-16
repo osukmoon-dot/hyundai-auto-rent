@@ -54,13 +54,45 @@
   /* hero */
   .hero{
     background:
-      radial-gradient(1200px 500px at 80% -10%, rgba(184,150,79,.22), transparent 60%),
-      linear-gradient(160deg,#0b1b33 0%,#12294a 60%,#0b1b33 100%);
-    color:#fff;padding:88px 0 76px;position:relative;overflow:hidden;
+      radial-gradient(900px 420px at 12% 0%, rgba(64,110,180,.35), transparent 62%),
+      radial-gradient(760px 460px at 92% 8%, rgba(184,150,79,.30), transparent 65%),
+      radial-gradient(900px 600px at 60% 120%, rgba(30,74,130,.55), transparent 70%),
+      linear-gradient(160deg,#08152a 0%,#12294a 55%,#0a1b33 100%);
+    color:#fff;padding:96px 0 84px;position:relative;overflow:hidden;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+    pointer-events:none;
   }
   .hero:after{
-    content:"";position:absolute;inset:auto -10% -60% 60%;
-    height:420px;background:radial-gradient(closest-side,rgba(184,150,79,.18),transparent);
+    content:"";position:absolute;inset:auto -12% -55% 45%;
+    height:520px;background:radial-gradient(closest-side,rgba(184,150,79,.22),transparent);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-chart{
+    position:absolute;right:-40px;bottom:-10px;width:min(720px,72%);height:auto;
+    opacity:.5;pointer-events:none;z-index:1;
+  }
+  .hero-chart path.line{
+    fill:none;stroke:url(#goldline);stroke-width:2.4;
+    stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:draw 2.6s ease-out forwards .2s;
+  }
+  .hero-chart path.area{fill:url(#goldfade);opacity:.55;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chart path.line{animation:none;stroke-dashoffset:0;}
+  }
+  @media(max-width:760px){
+    .hero-chart{width:135%;right:-30%;opacity:.32;bottom:-30px;}
   }
   .eyebrow{
     display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;
@@ -81,7 +113,10 @@
   .btn-line{border:1px solid rgba(255,255,255,.35);color:#fff;}
 
   /* strip */
-  .strip{background:var(--bg-soft);border-bottom:1px solid var(--line);}
+  .strip{
+    background:linear-gradient(180deg,#f7f9fc,#eef3f9);
+    border-bottom:1px solid var(--line);
+  }
   .strip-grid{
     display:grid;grid-template-columns:repeat(4,1fr);
     padding:26px 0;
@@ -92,7 +127,13 @@
   .strip-item span{font-size:12.5px;color:var(--muted);}
 
   /* section */
-  section{padding:84px 0;}
+  section{padding:84px 0;position:relative;}
+  #philosophy{
+    background:
+      radial-gradient(720px 320px at 100% 0%, rgba(184,150,79,.10), transparent 60%),
+      radial-gradient(620px 300px at 0% 100%, rgba(18,41,74,.06), transparent 60%),
+      #fff;
+  }
   .sec-head{margin-bottom:38px;}
   .sec-head h2{
     font-size:clamp(23px,2.6vw,32px);letter-spacing:-.03em;margin:0 0 10px;color:var(--navy);
@@ -113,7 +154,13 @@
   .card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;color:var(--navy);}
   .card p{margin:0;font-size:14px;color:var(--muted);}
 
-  .process{background:var(--bg-soft);}
+  .process{
+    background:
+      radial-gradient(700px 320px at 10% 0%, rgba(184,150,79,.09), transparent 62%),
+      linear-gradient(180deg,#f7f9fc,#f1f5fa);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step;}
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;}
   .step:before{
@@ -217,6 +264,21 @@
       <a class="btn btn-gold" href="#contact">상담 신청하기</a>
       <a class="btn btn-line" href="tel:010-7377-8885">전화 상담 010-7377-8885</a>
     </div>
+    <svg class="hero-chart" viewBox="0 0 640 260" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b8964f" stop-opacity=".15"/>
+          <stop offset="45%" stop-color="#d9bd83" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#b8964f" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="goldfade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b8964f" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#b8964f" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="area" d="M0,232 L60,214 L120,222 L180,188 L240,196 L300,150 L360,166 L420,116 L480,132 L540,84 L600,96 L640,60 L640,260 L0,260 Z"/>
+      <path class="line" d="M0,232 L60,214 L120,222 L180,188 L240,196 L300,150 L360,166 L420,116 L480,132 L540,84 L600,96 L640,60"/>
+    </svg>
   </div>
 </div>
 
