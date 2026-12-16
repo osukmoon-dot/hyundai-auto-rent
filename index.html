@@ -799,6 +799,16 @@
         <div class="opt-title">연락처</div>
         <input id="direct-phone" type="tel" placeholder="예: 010-1234-5678" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:9px; font-size:14px; font-family:inherit; background:var(--surface); color:var(--ink);">
       </div>
+      <div style="margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-sub);">
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer;">
+          <input id="direct-agree-privacy" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
+          <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.<br><span style="color:var(--muted); font-size:11.5px;">수집항목: 성함, 연락처 · 이용목적: 장기렌트·리스 상담 및 견적 안내 · 보유기간: 상담 완료 후 6개월</span></span>
+        </label>
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer; margin-top:8px;">
+          <input id="direct-agree-credit" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
+          <span><b>[선택]</b> 신용조회 및 심사 진행에 동의합니다.<br><span style="color:var(--muted); font-size:11.5px;">심사 단계에서 별도로 진행되며, 동의하지 않아도 상담·견적 안내는 가능합니다.</span></span>
+        </label>
+      </div>
       <div id="direct-msg-status" style="display:none; padding:11px 12px; border-radius:10px; font-size:13px; font-weight:700; margin-top:10px; text-align:center;"></div>
 
       <div class="m-cta-row">
@@ -823,6 +833,16 @@
       <div style="background:var(--surface-sub); border:1px dashed var(--border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
         <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">📋 전송될 문의 내용</div>
         <pre id="msg-preview" style="margin:0; font-family:inherit; font-size:12.5px; line-height:1.45; white-space:pre-wrap; word-break:break-word; color:var(--ink); user-select:text;"></pre>
+      </div>
+      <div style="margin:0 0 12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-sub);">
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer;">
+          <input id="apply-agree-privacy" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
+          <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.<br><span style="color:var(--muted); font-size:11.5px;">수집항목: 성함, 연락처 · 이용목적: 상담 및 견적 안내 · 보유기간: 상담 완료 후 6개월</span></span>
+        </label>
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer; margin-top:8px;">
+          <input id="apply-agree-credit" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
+          <span><b>[선택]</b> 신용조회 및 심사 진행에 동의합니다.</span>
+        </label>
       </div>
       <div class="m-cta-row" style="margin-bottom:6px; grid-template-columns:1fr;">
         <a id="btn-sms-send" class="m-cta m-kakao" href="#" onclick="return prepareSend('sms')">카톡으로 신청하기</a>
@@ -1049,6 +1069,15 @@ async function submitDirectLead() {
     statusEl.textContent = "성함과 연락처를 입력해 주세요.";
     return;
   }
+  const privacyEl = document.getElementById("direct-agree-privacy");
+  if (!privacyEl || !privacyEl.checked) {
+    statusEl.style.display = "block";
+    statusEl.style.background = "#e6f7f2";
+    statusEl.style.color = "#0a6353";
+    statusEl.textContent = "개인정보 수집·이용에 동의해 주세요.";
+    return;
+  }
+  const creditEl = document.getElementById("direct-agree-credit");
   btn.disabled = true;
   btn.textContent = "접수 중...";
   statusEl.style.display = "none";
@@ -1064,7 +1093,10 @@ async function submitDirectLead() {
         차종: activeCar.name,
         조건: cond,
         성함: name,
-        연락처: phone
+        연락처: phone,
+        개인정보_수집이용_동의: "동의함",
+        신용조회_동의: (creditEl && creditEl.checked) ? "동의함" : "동의하지 않음",
+        접수시각: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })
       })
     });
     const data = await res.json();
@@ -1075,6 +1107,8 @@ async function submitDirectLead() {
       statusEl.textContent = "✅ 상담 신청이 바로 접수되었습니다! 담당자가 확인 후 빠르게 연락드리겠습니다.";
       nameEl.value = "";
       phoneEl.value = "";
+      if (privacyEl) privacyEl.checked = false;
+      if (creditEl) creditEl.checked = false;
     } else {
       throw new Error((data && data.message) || "접수 실패");
     }
@@ -1117,7 +1151,14 @@ function backToStep1() {
 function prepareSend(mode) {
   const msg = buildQuoteMsg();
   if (mode === "sms") {
-    document.getElementById("btn-sms-send").href = "sms:010-7377-8885?body=" + encodeURIComponent(msg);
+    const p = document.getElementById("apply-agree-privacy");
+    if (p && !p.checked) {
+      alert("개인정보 수집·이용에 동의해 주세요.");
+      return false;
+    }
+    const c = document.getElementById("apply-agree-credit");
+    const consentLine = "\n· 개인정보 수집·이용 동의: 동의함" + (c && c.checked ? " / 신용조회 동의: 동의함" : " / 신용조회 동의: 미동의");
+    document.getElementById("btn-sms-send").href = "sms:010-7377-8885?body=" + encodeURIComponent(msg + consentLine);
     return true;
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
