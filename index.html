@@ -802,11 +802,28 @@
       <div style="margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-sub);">
         <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer;">
           <input id="direct-agree-privacy" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
-          <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.<br><span style="color:var(--muted); font-size:11.5px;">수집항목: 성함, 연락처 · 이용목적: 장기렌트·리스 상담 및 견적 안내 · 보유기간: 상담 완료 후 6개월</span></span>
+          <span style="flex:1;"><b style="color:#b91c1c;">[필수]</b> 개인정보 수집·이용에 동의합니다.
+            <button type="button" onclick="togglePolicy('direct-policy')" style="margin-left:6px; border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:6px; padding:2px 7px; font-size:11px; font-family:inherit; cursor:pointer;">내용 보기</button>
+            <div id="direct-policy" style="display:none; margin-top:8px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font-size:11.5px; line-height:1.6;">
+              <b>개인정보 수집·이용 동의</b><br>
+              1. 수집 항목: 성명, 휴대전화번호<br>
+              2. 수집·이용 목적: 장기렌트·리스 상품 상담, 견적 안내, 상담 이력 관리<br>
+              3. 보유·이용 기간: 상담 완료일로부터 6개월 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
+              4. 동의를 거부할 권리가 있으며, 거부 시 상담 및 견적 안내가 제한될 수 있습니다.
+            </div>
+          </span>
         </label>
         <label style="display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; color:var(--ink); cursor:pointer; margin-top:8px;">
           <input id="direct-agree-credit" type="checkbox" style="margin-top:2px; width:15px; height:15px; flex:none; accent-color:var(--brand);">
-          <span><b>[선택]</b> 신용조회 및 심사 진행에 동의합니다.<br><span style="color:var(--muted); font-size:11.5px;">심사 단계에서 별도로 진행되며, 동의하지 않아도 상담·견적 안내는 가능합니다.</span></span>
+          <span style="flex:1;"><b style="color:var(--muted);">[선택]</b> 신용조회 및 심사 진행에 동의합니다.
+            <button type="button" onclick="togglePolicy('direct-policy-credit')" style="margin-left:6px; border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:6px; padding:2px 7px; font-size:11px; font-family:inherit; cursor:pointer;">내용 보기</button>
+            <div id="direct-policy-credit" style="display:none; margin-top:8px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font-size:11.5px; line-height:1.6;">
+              <b>신용조회 동의 (선택)</b><br>
+              1. 조회 목적: 리스·렌트 심사 및 한도 조회<br>
+              2. 조회 대상: 본인 신용정보<br>
+              3. 동의를 거부할 수 있으며, 거부 시 심사 진행이 제한됩니다.
+            </div>
+          </span>
         </label>
       </div>
       <div id="direct-msg-status" style="display:none; padding:11px 12px; border-radius:10px; font-size:13px; font-weight:700; margin-top:10px; text-align:center;"></div>
@@ -1146,6 +1163,12 @@ function backToStep1() {
   const s2 = document.getElementById("step-apply");
   if (s1) s1.style.display = "block";
   if (s2) s2.style.display = "none";
+}
+
+function togglePolicy(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.display = (el.style.display === "none" || !el.style.display) ? "block" : "none";
 }
 
 function prepareSend(mode) {
