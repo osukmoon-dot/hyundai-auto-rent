@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>선구매 즉시출고 재고견적 | 현대오토장기렌트</title>
+<meta name="description" content="현대오토장기렌트 선구매 즉시출고 재고 1,108대 실시간 목록 - 차량가·옵션·색상 확인 후 36/48/60개월 조건별 예상 월 렌탈료를 바로 계산해 보세요. (010-7377-8885)">
+<meta name="keywords" content="선구매 즉시출고, 재고차 장기렌트, 즉시출고 장기렌트, 현대오토장기렌트, 대구 장기렌트, 법인 장기렌트">
+<meta property="og:type" content="website">
+<meta property="og:title" content="선구매 즉시출고 재고견적 | 현대오토장기렌트">
+<meta property="og:description" content="대기 없는 즉시출고 재고 1,108대 · 조건별 예상 월 렌탈료 즉시 계산">
+<meta property="og:url" content="https://isibsar65-eng.github.io/hyundai-auto-rent/stock.html">
+<style>
+  :root {
+    --brand: #0e7c66;
+    --brand-dark: #0a6353;
+    --brand-soft: #e6f7f2;
+    --ink: #111827;
+    --muted: #6b7280;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-sub: #f1f5f9;
+    --border: #e2e8f0;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand: #34d3ae;
+      --brand-dark: #22b795;
+      --brand-soft: rgba(52, 211, 174, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-sub: #1e293b;
+      --border: #1f2937;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; line-height: 1.45; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  .top-banner { background: var(--brand); color: #fff; text-align: center; padding: 9px 12px; font-size: 12.5px; font-weight: 700; }
+  .header-wrap { background: var(--surface); border-bottom: 1px solid var(--border); position: relative; }
+  .header-inner { max-width: 1120px; margin: 0 auto; padding: 14px 16px 10px; }
+  .header-top { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .brand-logo { font-family: 'Do Hyeon', 'Pretendard', sans-serif; font-size: 32px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.1; text-align: center; }
+  .brand-logo span { color: var(--brand); }
+  .brand-sub { font-size: 12px; color: var(--muted); font-weight: 700; text-align: center; }
+  .site-nav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .site-nav a { font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--ink); }
+  .site-nav a.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
+  .hero { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: #fff; border-radius: 16px; padding: 20px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .hero h1 { margin: 0 0 6px; font-size: 21px; font-weight: 900; letter-spacing: -0.4px; }
+  .hero p { margin: 0; font-size: 12.5px; opacity: .92; line-height: 1.5; }
+  .hero-stats { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .hero-stats div { background: rgba(255,255,255,.16); border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; }
+  .hero-stats b { font-size: 15px; }
+
+  .filters { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .f-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .f-row:last-child { margin-bottom: 0; }
+  .f-label { font-size: 11.5px; font-weight: 800; color: var(--muted); min-width: 52px; }
+  .chip { border: 1px solid var(--border); background: var(--surface-sub); color: var(--ink); font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .filters select, .filters input[type=search] { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; font-family: inherit; }
+  .filters input[type=search] { flex: 1; min-width: 150px; }
+  .search-row { display: flex; gap: 8px; }
+  .result-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 2px 10px; font-size: 12.5px; font-weight: 800; }
+  .result-meta button { border: none; background: none; color: var(--brand); font-weight: 800; font-size: 12.5px; cursor: pointer; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+  .card-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; background: var(--surface-sub); color: var(--muted); }
+  .tag.maker { background: var(--ink); color: var(--surface); }
+  .tag.now { background: var(--ok-soft); color: var(--ok); }
+  .tag.qty { background: var(--brand-soft); color: var(--brand); }
+  .card h3 { margin: 0; font-size: 15.5px; font-weight: 900; letter-spacing: -0.3px; }
+  .card .trim { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .card .opt { font-size: 12px; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .spec { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .spec span { background: var(--surface-sub); border-radius: 6px; padding: 3px 7px; }
+  .price-row { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px dashed var(--border); padding-top: 9px; margin-top: auto; }
+  .price-row .msrp { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .price-row .mon { font-size: 17px; font-weight: 900; color: var(--brand); letter-spacing: -0.4px; }
+  .price-row .mon small { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .btn-quote { width: 100%; border: none; background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 900; padding: 11px; border-radius: 10px; cursor: pointer; }
+  .btn-more { display: block; width: 100%; margin: 14px 0 4px; padding: 13px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .empty { text-align: center; padding: 40px 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+  .info-sec { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 16px; box-shadow: var(--shadow); }
+  .info-sec h4 { margin: 0 0 8px; font-size: 14px; font-weight: 900; }
+  .info-sec p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 18px 8px 90px; line-height: 1.6; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.62); display: none; z-index: 60; padding: 0; backdrop-filter: blur(2px); }
+  .modal-bg.open { display: block; }
+  .modal { background: var(--surface); max-width: 560px; margin: 0 auto; height: 100%; overflow-y: auto; padding: 18px 16px 110px; }
+  @media (min-width: 720px) { .modal-bg { padding: 24px 12px; } .modal { height: auto; max-height: 92vh; border-radius: 16px; padding-bottom: 20px; } }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .modal-head h3 { margin: 4px 0 2px; font-size: 18px; font-weight: 900; letter-spacing: -0.4px; }
+  .modal-close { border: 1px solid var(--border); background: var(--surface-sub); color: var(--ink); width: 32px; height: 32px; border-radius: 50%; font-size: 15px; font-weight: 900; cursor: pointer; flex: none; }
+  .m-spec { display: grid; gap: 6px; margin: 12px 0; font-size: 12.5px; }
+  .m-spec div { display: flex; gap: 8px; }
+  .m-spec dt { color: var(--muted); font-weight: 800; min-width: 62px; flex: none; }
+  .m-spec dd { margin: 0; font-weight: 700; }
+  .opt-title { font-size: 12px; font-weight: 900; color: var(--muted); margin: 14px 0 7px; }
+  .opt-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .opt-btn { border: 1px solid var(--border); background: var(--surface-sub); color: var(--ink); font-size: 12.5px; font-weight: 800; padding: 8px 13px; border-radius: 9px; cursor: pointer; }
+  .opt-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .calc-box { background: var(--brand-soft); border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-top: 16px; }
+  .calc-box .lab { font-size: 11.5px; font-weight: 900; color: var(--muted); }
+  .calc-box .big { font-size: 27px; font-weight: 900; color: var(--brand); letter-spacing: -0.8px; margin: 2px 0 0; }
+  .calc-box .big small { font-size: 13px; font-weight: 800; color: var(--inkAlt, var(--ink)); }
+  .calc-sub { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .calc-sub b { color: var(--ink); }
+  .disclaimer { font-size: 11px; color: var(--muted); line-height: 1.55; margin-top: 7px; }
+  .field { margin-bottom: 9px; }
+  .field label { display: block; font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--ink); }
+  .btn-submit { width: 100%; border: none; background: var(--brand); color: #fff; font-size: 15px; font-weight: 900; padding: 14px; border-radius: 11px; cursor: pointer; margin-top: 6px; }
+  .btn-call { display: block; text-align: center; width: 100%; border: 1px solid var(--brand); color: var(--brand); background: var(--surface); font-size: 14px; font-weight: 900; padding: 12px; border-radius: 11px; margin-top: 8px; }
+  .status { display: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; text-align: center; margin-top: 10px; }
+
+  .bottom-bar-wrap { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); z-index: 50; }
+  .bottom-bar { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bottom-bar a { text-align: center; font-size: 13px; font-weight: 900; padding: 12px 8px; border-radius: 10px; }
+  .b-outline { border: 1px solid var(--brand); color: var(--brand); background: var(--surface); }
+  .b-fill { background: var(--brand); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="top-banner">선구매 즉시출고 재고 · 대기 없이 바로 출고 &nbsp;|&nbsp; 상담 010-7377-8885</div>
+
+<header class="header-wrap">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-logo">현대오토<span>장기렌트</span></div>
+      <div class="brand-sub">선구매 즉시출고 재고 견적</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">전체 신차 견적</a>
+      <a href="stock.html" class="on">선구매 즉시출고</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>지금 바로 출고 가능한 선구매 재고</h1>
+    <p>BNK캐피탈 선구매 재고를 실시간으로 정리했습니다. 차량가·옵션·색상을 확인하고 조건별 예상 월 렌탈료를 바로 계산해 보세요.</p>
+    <div class="hero-stats">
+      <div>재고 <b id="st-assets">-</b>대</div>
+      <div>차량 구성 <b id="st-groups">-</b>종</div>
+      <div>기준일 <b id="st-date">-</b></div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="f-row">
+      <span class="f-label">제조사</span>
+      <div class="opt-btns" id="f-maker"></div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">차종</span>
+      <select id="f-model"><option value="">전체 차종</option></select>
+      <select id="f-color"><option value="">외장색 전체</option></select>
+      <select id="f-sort">
+        <option value="price-asc">신차가 낮은순</option>
+        <option value="price-desc">신차가 높은순</option>
+        <option value="m36-asc">월 렌탈료 낮은순</option>
+        <option value="m36-desc">월 렌탈료 높은순</option>
+        <option value="qty-desc">재고 많은순</option>
+      </select>
+    </div>
+    <div class="f-row">
+      <span class="f-label">연료</span>
+      <div class="opt-btns" id="f-fuel"></div>
+    </div>
+    <div class="f-row search-row">
+      <input type="search" id="f-q" placeholder="차명·트림·옵션 검색 (예: 카니발, 프레스티지, 드라이브와이즈)">
+    </div>
+  </section>
+
+  <div class="result-meta">
+    <span id="result-count">재고를 불러오는 중…</span>
+    <button type="button" id="btn-reset">필터 초기화</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <button class="btn-more" id="btn-more" type="button" style="display:none">차량 더 보기</button>
+
+  <section class="info-sec">
+    <h4>📋 선구매 즉시출고 안내</h4>
+    <p>
+      • 차량가는 옵션·색상이 반영된 가격표 기준 금액입니다.<br>
+      • 예상 월 렌탈료는 BNK캐피탈 선구매 견적 기준(수수료 1% 반영)으로 계산한 참고 금액이며, 심사·조건에 따라 변동될 수 있습니다.<br>
+      • 장기렌트 상품에는 취득세·등록비·자동차보험료가 포함되어 있고, 정비는 제외됩니다.<br>
+      • 전기차는 정부·지자체 보조금이 반영된 금액 기준으로 안내됩니다.<br>
+      • 재고는 실시간으로 변동되며, 계약 전 차량 상태·탁송료를 반드시 확인해 드립니다.
+    </p>
+  </section>
+
+  <footer>
+    <strong>현대오토장기렌트</strong> · 대구 수성구 알파시티1로4길 22 수성엘센트로 알파동 607호<br>
+    대표 상담 010-7377-8885 · 사이트 내 금액은 예시이며 실제 옵션·심사에 따라 차이가 있을 수 있습니다.
+  </footer>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="tag maker" id="m-maker">제조사</span>
+        <h3 id="m-name">차량명</h3>
+        <div class="trim" id="m-trim"></div>
+      </div>
+      <button class="modal-close" type="button" id="m-close">✕</button>
+    </div>
+
+    <dl class="m-spec" id="m-spec"></dl>
+
+    <div class="opt-title">1. 계약기간</div>
+    <div class="opt-btns" id="opt-term"></div>
+    <div class="opt-title">2. 보증금</div>
+    <div class="opt-btns" id="opt-dep"></div>
+    <div class="opt-title">3. 선납금</div>
+    <div class="opt-btns" id="opt-pre"></div>
+    <div class="opt-title">4. 약정 주행거리 (연간)</div>
+    <div class="opt-btns" id="opt-km"></div>
+
+    <div class="calc-box">
+      <div class="lab">예상 월 렌탈료 (VAT 포함)</div>
+      <p class="big" id="calc-mon">-</p>
+      <div class="calc-sub" id="calc-sub"></div>
+      <p class="disclaimer" id="calc-note">
+        수수료 1% 기준 예상 견적이며, 심사·조건에 따라 변동될 수 있습니다.
+      </p>
+    </div>
+
+    <div class="opt-title">상담 신청</div>
+    <div id="offline-contact" style="display:none">
+      <pre id="copy-text" style="margin:0 0 8px; padding:11px 12px; background:var(--surface-sub); border:1px dashed var(--border); border-radius:10px; font-family:inherit; font-size:12px; line-height:1.5; white-space:pre-wrap; word-break:break-word; color:var(--ink); user-select:text;"></pre>
+      <p style="margin:0 0 8px; font-size:11.5px; color:var(--muted); font-weight:700;">위 내용을 길게 눌러 복사한 뒤 문자·카톡으로 보내주세요.</p>
+      <a class="btn-call" id="btn-prompt" href="prompt:현대오토장기렌트 선구매 즉시출고 페이지에서 본 차량 견적 문의합니다." style="margin-top:8px;">이 차량 문의 보내기</a>
+      <a class="btn-call" href="tel:010-7377-8885">전화로 바로 상담 (010-7377-8885)</a>
+    </div>
+    <div id="online-form">
+    <div class="field"><label for="c-name">성함</label><input id="c-name" type="text" placeholder="예: 홍길동" autocomplete="name"></div>
+    <div class="field"><label for="c-phone">연락처</label><input id="c-phone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel"></div>
+    <div class="field"><label for="c-region">출고 지역 (선택)</label><input id="c-region" type="text" placeholder="예: 대구 수성구"></div>
+    <button class="btn-submit" type="button" id="btn-submit">바로 상담신청하기</button>
+    <a class="btn-call" href="tel:010-7377-8885">전화로 바로 상담 (010-7377-8885)</a>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<div class="bottom-bar-wrap">
+  <div class="bottom-bar">
+    <a class="b-outline" id="btn-sms" href="sms:010-7377-8885">지금바로 물어보기</a>
+    <a class="b-fill" href="tel:010-7377-8885">전화상담 (010-7377-8885)</a>
+  </div>
+</div>
+
+<script>
+const DATA = {"generated":"2026-12-16","feeRate":0.01,"totalAssets":1108,"cars":[{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 익스클루시브","year":"2027년형","option":"빌트인 캠 2 Plus/플래티넘/현대 스마트센스Ⅱ","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":58020000,"fuel":"하이브리드","qty":9,"id":"s0069","r":[0.012891,0.012357,0.011985],"m36":747900,"m48":717000,"m60":695400},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 익스클루시브","year":"2027년형","option":"플래티넘/현대 스마트센스Ⅱ/시트 컴포트Ⅱ","ext":"어비스 블랙 펄","int":"블랙 모노톤","price":59120000,"fuel":"하이브리드","qty":1,"id":"s0072","r":[0.012891,0.012357,0.011985],"m36":762100,"m48":730500,"m60":708600},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 익스클루시브","year":"2027년형","option":"플래티넘/현대 스마트센스Ⅱ/시트 컴포트Ⅱ","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":59220000,"fuel":"하이브리드","qty":12,"id":"s0071","r":[0.012891,0.012357,0.011985],"m36":763400,"m48":731800,"m60":709800},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 익스클루시브","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2 Plus/플래티넘/현대 스마트센스Ⅱ","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":59220000,"fuel":"하이브리드","qty":1,"id":"s0073","r":[0.012891,0.012357,0.011985],"m36":763400,"m48":731800,"m60":709800},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 익스클루시브","year":"2027년형","option":"플래티넘/현대 스마트센스Ⅱ/시트 컴포트Ⅱ/20인치 알로이 휠 & 타이어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":59470000,"fuel":"하이브리드","qty":5,"id":"s0070","r":[0.012891,0.012357,0.011985],"m36":766600,"m48":734900,"m60":712700},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/시트 컴포트 플러스","ext":"어비스 블랙 펄","int":"인디고/브라운 투톤","price":62140000,"fuel":"하이브리드","qty":2,"id":"s0066","r":[0.012891,0.012357,0.011985],"m36":801000,"m48":767900,"m60":744700},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/시트 컴포트 플러스","ext":"세레니티 화이트 펄","int":"인디고/브라운 투톤","price":62240000,"fuel":"하이브리드","qty":18,"id":"s0065","r":[0.012891,0.012357,0.011985],"m36":802300,"m48":769100,"m60":745900},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/20인치 알로이 휠 & 타이어(캘리그래피)/시트 컴포트 플러스","ext":"어비스 블랙 펄","int":"인디고/브라운 투톤","price":62590000,"fuel":"하이브리드","qty":9,"id":"s0063","r":[0.012891,0.012357,0.011985],"m36":806800,"m48":773400,"m60":750100},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/20인치 알로이 휠 & 타이어(캘리그래피)/시트 컴포트 플러스","ext":"세레니티 화이트 펄","int":"인디고/브라운 투톤","price":62690000,"fuel":"하이브리드","qty":17,"id":"s0062","r":[0.012891,0.012357,0.011985],"m36":808100,"m48":774700,"m60":751300},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/20인치 알로이 휠 & 타이어(캘리그래피)/시트 컴포트 플러스/스마트 비전 루프","ext":"세레니티 화이트 펄","int":"인디고/브라운 투톤","price":64490000,"fuel":"하이브리드","qty":8,"id":"s0064","r":[0.012891,0.012357,0.011985],"m36":831300,"m48":796900,"m60":772900},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피","year":"2027년형","option":"빌트인 캠 2 Plus/20인치 알로이 휠 & 타이어(캘리그래피)/시트 컴포트 플러스/스마트 비전 루프","ext":"세레니티 화이트 펄","int":"버건디 원톤","price":64490000,"fuel":"하이브리드","qty":1,"id":"s0067","r":[0.012891,0.012357,0.011985],"m36":831300,"m48":796900,"m60":772900},{"maker":"현대","model":"더 뉴 그랜저","trim":"HEV 가솔린 1.6 캘리그래피 블랙 잉크","year":"2027년형","option":"빌트인 캠 2 Plus/시트 컴포트 플러스/스마트 비전 루프","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":64940000,"fuel":"하이브리드","qty":10,"id":"s0068","r":[0.012891,0.012357,0.011985],"m36":837100,"m48":802500,"m60":778300},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 스마트","year":"2026년형","option":"인포테인먼트 내비","ext":"아틀라스 화이트","int":"블랙 원톤","price":27340000,"fuel":"하이브리드","qty":2,"id":"s0142","r":[0.014673,0.013956,0.013478],"m36":401200,"m48":381600,"m60":368500},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 스마트","year":"2026년형","option":"인포테인먼트 내비/현대 스마트센스","ext":"아틀라스 화이트","int":"블랙 원톤","price":28030000,"fuel":"하이브리드","qty":7,"id":"s0141","r":[0.014673,0.013956,0.013478],"m36":411300,"m48":391200,"m60":377800},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 스마트","year":"2026년형","option":"인포테인먼트 내비/현대 스마트센스/하이패스","ext":"아틀라스 화이트","int":"블랙 원톤","price":28230000,"fuel":"하이브리드","qty":13,"id":"s0140","r":[0.014673,0.013956,0.013478],"m36":414200,"m48":394000,"m60":380500},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 스마트","year":"2026년형","option":"인포테인먼트 내비/현대 스마트센스/하이패스","ext":"에코트로닉 그레이 펄","int":"블랙 원톤","price":28230000,"fuel":"하이브리드","qty":3,"id":"s0143","r":[0.014673,0.013956,0.013478],"m36":414200,"m48":394000,"m60":380500},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 모던","year":"2026년형","option":"익스테리어 디자인/현대 스마트센스","ext":"아틀라스 화이트","int":"블랙 원톤","price":30440000,"fuel":"하이브리드","qty":3,"id":"s0149","r":[0.014673,0.013956,0.013478],"m36":446600,"m48":424800,"m60":410300},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 모던","year":"2026년형","option":"컴포트 Ⅲ/현대 스마트센스","ext":"아틀라스 화이트","int":"블랙 원톤","price":30750000,"fuel":"하이브리드","qty":5,"id":"s0150","r":[0.014673,0.013956,0.013478],"m36":451200,"m48":429100,"m60":414400},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 모던","year":"2026년형","option":"컴포트 Ⅲ/현대 스마트센스","ext":"에코트로닉 그레이 펄","int":"블랙 원톤","price":30750000,"fuel":"하이브리드","qty":1,"id":"s0151","r":[0.014673,0.013956,0.013478],"m36":451200,"m48":429100,"m60":414400},{"maker":"현대","model":"더 뉴 아반떼","trim":"HEV 가솔린 1.6 모던","year":"2026년형","option":"파킹 어시스트 플러스/컴포트 Ⅲ/현대 스마트센스","ext":"아틀라스 화이트","int":"블랙 원톤","price":32040000,"fuel":"하이브리드","qty":4,"id":"s0148","r":[0.014673,0.013956,0.013478],"m36":470100,"m48":447200,"m60":431800},{"maker":"현대","model":"더 뉴 투싼","trim":"가솔린 1.6 터보 모던 2WD","year":"2026년형","option":"인포테인먼트 내비/현대 스마트센스","ext":"크리미 화이트 펄","int":"블랙 원톤","price":29730000,"fuel":"가솔린","qty":1,"id":"s0178","r":[0.014078,0.013557,0.01319],"m36":418500,"m48":403000,"m60":392100},{"maker":"현대","model":"더 뉴 투싼","trim":"가솔린 1.6 터보 H-Pick 2WD","year":"2026년형","option":"빌트인 캠 2, 증강현실 내비게이션/파킹어시스트Ⅰ","ext":"크리미 화이트 펄","int":"블랙 원톤","price":33690000,"fuel":"가솔린","qty":2,"id":"s0179","r":[0.014078,0.013557,0.01319],"m36":474300,"m48":456700,"m60":444400},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":23980000,"fuel":"가솔린","qty":2,"id":"s0108","r":[0.014673,0.013956,0.013478],"m36":351900,"m48":334700,"m60":323200},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"","ext":"아틀라스 화이트","int":"블랙 모노톤","price":24080000,"fuel":"가솔린","qty":1,"id":"s0109","r":[0.014673,0.013956,0.013478],"m36":353300,"m48":336100,"m60":324600},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"현대 스마트센스 Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":24940000,"fuel":"가솔린","qty":18,"id":"s0104","r":[0.014673,0.013956,0.013478],"m36":365900,"m48":348100,"m60":336100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"현대 스마트센스 Ⅰ","ext":"아틀라스 화이트","int":"블랙/코냑","price":25040000,"fuel":"가솔린","qty":1,"id":"s0106","r":[0.014673,0.013956,0.013478],"m36":367400,"m48":349500,"m60":337500},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"현대 스마트센스 Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":25040000,"fuel":"가솔린","qty":11,"id":"s0107","r":[0.014673,0.013956,0.013478],"m36":367400,"m48":349500,"m60":337500},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 모던","year":"2027년형","option":"컨비니언스Ⅰ/현대 스마트센스 Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":25690000,"fuel":"가솔린","qty":11,"id":"s0105","r":[0.014673,0.013956,0.013478],"m36":376900,"m48":358500,"m60":346200},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"","ext":"아틀라스 화이트","int":"블랙 모노톤","price":27810000,"fuel":"가솔린","qty":1,"id":"s0079","r":[0.014673,0.013956,0.013478],"m36":408100,"m48":388100,"m60":374800},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"현대 스마트센스 Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":28110000,"fuel":"가솔린","qty":11,"id":"s0080","r":[0.014673,0.013956,0.013478],"m36":412500,"m48":392300,"m60":378900},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"현대 스마트센스 Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":28210000,"fuel":"가솔린","qty":1,"id":"s0075","r":[0.014673,0.013956,0.013478],"m36":413900,"m48":393700,"m60":380200},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":28540000,"fuel":"가솔린","qty":1,"id":"s0084","r":[0.014673,0.013956,0.013478],"m36":418800,"m48":398300,"m60":384700},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이/현대 스마트센스 Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":28940000,"fuel":"가솔린","qty":12,"id":"s0076","r":[0.014673,0.013956,0.013478],"m36":424600,"m48":403900,"m60":390100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이/현대 스마트센스 Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":29040000,"fuel":"가솔린","qty":17,"id":"s0078","r":[0.014673,0.013956,0.013478],"m36":426100,"m48":405300,"m60":391400},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"현대 스마트센스 Ⅱ/익스테리어 디자인","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":29510000,"fuel":"가솔린","qty":5,"id":"s0083","r":[0.014673,0.013956,0.013478],"m36":433000,"m48":411800,"m60":397700},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"현대 스마트센스 Ⅱ/익스테리어 디자인","ext":"아틀라스 화이트","int":"블랙 모노톤","price":29610000,"fuel":"가솔린","qty":7,"id":"s0082","r":[0.014673,0.013956,0.013478],"m36":434500,"m48":413200,"m60":399100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이/현대 스마트센스 Ⅱ/익스테리어 디자인","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":30340000,"fuel":"가솔린","qty":9,"id":"s0081","r":[0.014673,0.013956,0.013478],"m36":445200,"m48":423400,"m60":408900},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이/현대 스마트센스 Ⅱ/익스테리어 디자인","ext":"아틀라스 화이트","int":"블랙 모노톤","price":30440000,"fuel":"가솔린","qty":9,"id":"s0074","r":[0.014673,0.013956,0.013478],"m36":446600,"m48":424800,"m60":410300},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"가솔린 2.0 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치 + 9.9인치 슬림 디스플레이/현대 스마트센스 Ⅱ/익스테리어 디자인","ext":"아틀라스 화이트","int":"블랙/코냑","price":30440000,"fuel":"가솔린","qty":1,"id":"s0077","r":[0.014673,0.013956,0.013478],"m36":446600,"m48":424800,"m60":410300},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 모던","year":"2027년형","option":"9.9인치 슬림 디스플레이/컨비니언스Ⅱ/현대 스마트센스Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":32280000,"fuel":"하이브리드","qty":3,"id":"s0139","r":[0.014673,0.013956,0.013478],"m36":473600,"m48":450500,"m60":435100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치+9.9인치 슬림 디스플레이/플래티넘Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":35370000,"fuel":"하이브리드","qty":2,"id":"s0110","r":[0.014673,0.013956,0.013478],"m36":519000,"m48":493600,"m60":476700},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치+9.9인치 슬림 디스플레이/플래티넘Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙/코냑","price":35370000,"fuel":"하이브리드","qty":1,"id":"s0113","r":[0.014673,0.013956,0.013478],"m36":519000,"m48":493600,"m60":476700},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치+9.9인치 슬림 디스플레이/플래티넘Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":35470000,"fuel":"하이브리드","qty":1,"id":"s0112","r":[0.014673,0.013956,0.013478],"m36":520500,"m48":495000,"m60":478100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치+9.9인치 슬림 디스플레이/현대 스마트센스Ⅱ/플래티넘Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙/코냑","price":35770000,"fuel":"하이브리드","qty":1,"id":"s0114","r":[0.014673,0.013956,0.013478],"m36":524900,"m48":499200,"m60":482100},{"maker":"현대","model":"디 올 뉴 아반떼","trim":"HEV 가솔린 1.6 프리미엄","year":"2027년형","option":"플레오스 커넥트 14.6인치+9.9인치 슬림 디스플레이/현대 스마트센스Ⅱ/플래티넘Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":35870000,"fuel":"하이브리드","qty":10,"id":"s0111","r":[0.014673,0.013956,0.013478],"m36":526300,"m48":500600,"m60":483500},{"maker":"현대","model":"디 올 뉴 투싼","trim":"가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":36850000,"fuel":"가솔린","qty":1,"id":"s0177","r":[0.014078,0.013557,0.01319],"m36":518800,"m48":499600,"m60":486100},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"하이패스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":37450000,"fuel":"하이브리드","qty":19,"id":"s0168","r":[0.014078,0.013557,0.01319],"m36":527200,"m48":507700,"m60":494000},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"하이패스","ext":"세레니티 화이트 펄","int":"블랙/샌드 베이지 투톤","price":37450000,"fuel":"하이브리드","qty":4,"id":"s0173","r":[0.014078,0.013557,0.01319],"m36":527200,"m48":507700,"m60":494000},{"maker":"현대","model":"디 올 뉴 투싼","trim":"가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":37540000,"fuel":"가솔린","qty":1,"id":"s0176","r":[0.014078,0.013557,0.01319],"m36":528500,"m48":508900,"m60":495200},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"하이패스/현대 스마트센스","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":37850000,"fuel":"하이브리드","qty":2,"id":"s0169","r":[0.014078,0.013557,0.01319],"m36":532900,"m48":513100,"m60":499200},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"하이패스/현대 스마트센스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":37950000,"fuel":"하이브리드","qty":4,"id":"s0170","r":[0.014078,0.013557,0.01319],"m36":534300,"m48":514500,"m60":500600},{"maker":"현대","model":"디 올 뉴 투싼","trim":"가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":38200000,"fuel":"가솔린","qty":4,"id":"s0174","r":[0.014078,0.013557,0.01319],"m36":537800,"m48":517900,"m60":503900},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"파노라마 선루프 + 루프랙/하이패스","ext":"세레니티 화이트 펄","int":"블랙/샌드 베이지 투톤","price":38650000,"fuel":"하이브리드","qty":4,"id":"s0171","r":[0.014078,0.013557,0.01319],"m36":544100,"m48":524000,"m60":509800},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 H-Pick 2WD","year":"2027년형","option":"파노라마 선루프 + 루프랙/하이패스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":38650000,"fuel":"하이브리드","qty":5,"id":"s0172","r":[0.014078,0.013557,0.01319],"m36":544100,"m48":524000,"m60":509800},{"maker":"현대","model":"디 올 뉴 투싼","trim":"가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":38890000,"fuel":"가솔린","qty":4,"id":"s0175","r":[0.014078,0.013557,0.01319],"m36":547500,"m48":527200,"m60":513000},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":41500000,"fuel":"하이브리드","qty":5,"id":"s0156","r":[0.014078,0.013557,0.01319],"m36":584200,"m48":562600,"m60":547400},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"익스테리어 디자인 I/현대 스마트센스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":42100000,"fuel":"하이브리드","qty":1,"id":"s0162","r":[0.014078,0.013557,0.01319],"m36":592700,"m48":570700,"m60":555300},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":42190000,"fuel":"하이브리드","qty":5,"id":"s0152","r":[0.014078,0.013557,0.01319],"m36":594000,"m48":572000,"m60":556500},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":42450000,"fuel":"하이브리드","qty":3,"id":"s0155","r":[0.014078,0.013557,0.01319],"m36":597600,"m48":575500,"m60":559900},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"익스테리어 디자인 I/현대 스마트센스/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":43050000,"fuel":"하이브리드","qty":3,"id":"s0158","r":[0.014078,0.013557,0.01319],"m36":606100,"m48":583600,"m60":567800},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":43140000,"fuel":"하이브리드","qty":1,"id":"s0161","r":[0.014078,0.013557,0.01319],"m36":607300,"m48":584800,"m60":569000},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 XRT 2WD","year":"2027년형","option":"현대 스마트센스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":43250000,"fuel":"하이브리드","qty":2,"id":"s0163","r":[0.014078,0.013557,0.01319],"m36":608900,"m48":586300,"m60":570500},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"익스테리어 디자인 I/현대 스마트센스/컴포트 II/커넥트 플러스","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":43740000,"fuel":"하이브리드","qty":2,"id":"s0153","r":[0.014078,0.013557,0.01319],"m36":615800,"m48":593000,"m60":576900},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":43800000,"fuel":"하이브리드","qty":4,"id":"s0159","r":[0.014078,0.013557,0.01319],"m36":616600,"m48":593800,"m60":577700},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙/샌드 베이지 투톤","price":43800000,"fuel":"하이브리드","qty":1,"id":"s0160","r":[0.014078,0.013557,0.01319],"m36":616600,"m48":593800,"m60":577700},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"익스테리어 디자인 I/현대 스마트센스/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":44400000,"fuel":"하이브리드","qty":3,"id":"s0154","r":[0.014078,0.013557,0.01319],"m36":625100,"m48":601900,"m60":585600},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 익스클루시브 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II/커넥트 플러스/스마트 익스테리어","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":44490000,"fuel":"하이브리드","qty":2,"id":"s0157","r":[0.014078,0.013557,0.01319],"m36":626300,"m48":603200,"m60":586800},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 XRT 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스/빌트인 캠 2 Plus","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":44850000,"fuel":"하이브리드","qty":2,"id":"s0167","r":[0.014078,0.013557,0.01319],"m36":631400,"m48":608000,"m60":591600},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 XRT 2WD","year":"2027년형","option":"현대 스마트센스/커넥트 플러스/Audio by BANG & OLUFSEN 사운드/빌트인 캠 2 Plus","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":45950000,"fuel":"하이브리드","qty":2,"id":"s0164","r":[0.014078,0.013557,0.01319],"m36":646900,"m48":622900,"m60":606100},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 XRT 2WD","year":"2027년형","option":"현대 스마트센스/컴포트 II/커넥트 플러스/Audio by BANG & OLUFSEN 사운드/빌트인 캠 2 Plus","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":46640000,"fuel":"하이브리드","qty":1,"id":"s0165","r":[0.014078,0.013557,0.01319],"m36":656600,"m48":632300,"m60":615200},{"maker":"현대","model":"디 올 뉴 투싼","trim":"HEV 가솔린 1.6 터보 XRT 2WD","year":"2027년형","option":"파노라마 선루프/현대 스마트센스/컴포트 II/커넥트 플러스/Audio by BANG & OLUFSEN 사운드/빌트인 캠 2 Plus","ext":"세레니티 화이트 펄","int":"블랙 모노톤","price":47740000,"fuel":"하이브리드","qty":1,"id":"s0166","r":[0.014078,0.013557,0.01319],"m36":672100,"m48":647200,"m60":629700},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":72400000,"fuel":"전기","qty":5,"id":"s0048","r":[0.014182,0.013342,0.012776],"m36":1026800,"m48":966000,"m60":925000},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컨비니언스 플러스 (6인승)","ext":"어비스 블랙 펄","int":"블랙","price":72700000,"fuel":"전기","qty":2,"id":"s0054","r":[0.014182,0.013342,0.012776],"m36":1031000,"m48":970000,"m60":928800},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컨비니언스 플러스 (6인승)","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":72800000,"fuel":"전기","qty":7,"id":"s0046","r":[0.014182,0.013342,0.012776],"m36":1032400,"m48":971300,"m60":930100},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트","ext":"세레니티 화이트 펄","int":"블랙/라이트 그레이 투톤","price":73750000,"fuel":"전기","qty":1,"id":"s0047","r":[0.014182,0.013342,0.012776],"m36":1045900,"m48":984000,"m60":942200},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/컨비니언스 플러스 (6인승)","ext":"어비스 블랙 펄","int":"블랙","price":74050000,"fuel":"전기","qty":1,"id":"s0051","r":[0.014182,0.013342,0.012776],"m36":1050200,"m48":988000,"m60":946100},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/컨비니언스 플러스 (6인승)","ext":"어비스 블랙 펄","int":"머드 그레이/크리미 베이지 투톤","price":74050000,"fuel":"전기","qty":4,"id":"s0053","r":[0.014182,0.013342,0.012776],"m36":1050200,"m48":988000,"m60":946100},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/컨비니언스 플러스 (6인승)","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":74150000,"fuel":"전기","qty":10,"id":"s0044","r":[0.014182,0.013342,0.012776],"m36":1051600,"m48":989300,"m60":947300},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/BOSE 프리미엄 사운드/컨비니언스 플러스 (6인승)","ext":"세레니티 화이트 펄","int":"블랙","price":75340000,"fuel":"전기","qty":1,"id":"s0045","r":[0.014182,0.013342,0.012776],"m36":1068500,"m48":1005200,"m60":962500},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/BOSE 프리미엄 사운드/컨비니언스 플러스 (6인승)","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":75340000,"fuel":"전기","qty":1,"id":"s0050","r":[0.014182,0.013342,0.012776],"m36":1068500,"m48":1005200,"m60":962500},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/1열 릴렉션 컴포트 + 2열 프리미엄 릴렉션 시트/컨비니언스 플러스 (6인승)","ext":"어비스 블랙 펄","int":"머드 그레이/크리미 베이지 투톤","price":75350000,"fuel":"전기","qty":3,"id":"s0052","r":[0.014182,0.013342,0.012776],"m36":1068600,"m48":1005300,"m60":962700},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 익스클루시브 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/파킹 어시스트/1열 릴렉션 컴포트 + 2열 프리미엄 릴렉션 시트/컨비니언스 플러스 (6인승)","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":75450000,"fuel":"전기","qty":11,"id":"s0049","r":[0.014182,0.013342,0.012776],"m36":1070000,"m48":1006700,"m60":963900},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"","ext":"셀라돈 그레이 메탈릭","int":"블랙","price":77570000,"fuel":"전기","qty":1,"id":"s0037","r":[0.014182,0.013342,0.012776],"m36":1100100,"m48":1034900,"m60":991000},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":78260000,"fuel":"전기","qty":7,"id":"s0033","r":[0.014182,0.013342,0.012776],"m36":1109900,"m48":1044100,"m60":999800},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":78890000,"fuel":"전기","qty":10,"id":"s0038","r":[0.014182,0.013342,0.012776],"m36":1118800,"m48":1052600,"m60":1007900},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/2열 프리미엄 릴렉션 시트","ext":"어비스 블랙 펄","int":"블랙","price":79160000,"fuel":"전기","qty":1,"id":"s0042","r":[0.014182,0.013342,0.012776],"m36":1122600,"m48":1056200,"m60":1011300},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (21인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션","ext":"어비스 블랙 펄","int":"머드 그레이/크리미 베이지 투톤","price":79160000,"fuel":"전기","qty":1,"id":"s0032","r":[0.014182,0.013342,0.012776],"m36":1122600,"m48":1056200,"m60":1011300},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘","ext":"세레니티 화이트 펄","int":"다크 틸/라이트 그레이 투톤","price":79360000,"fuel":"전기","qty":1,"id":"s0041","r":[0.014182,0.013342,0.012776],"m36":1125500,"m48":1058800,"m60":1013900},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":79450000,"fuel":"전기","qty":1,"id":"s0039","r":[0.014182,0.013342,0.012776],"m36":1126800,"m48":1060000,"m60":1015100},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":79890000,"fuel":"전기","qty":5,"id":"s0034","r":[0.014182,0.013342,0.012776],"m36":1133000,"m48":1065900,"m60":1020700},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":79990000,"fuel":"전기","qty":1,"id":"s0043","r":[0.014182,0.013342,0.012776],"m36":1134400,"m48":1067200,"m60":1022000},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":80080000,"fuel":"전기","qty":8,"id":"s0035","r":[0.014182,0.013342,0.012776],"m36":1135700,"m48":1068400,"m60":1023100},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (21인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴팩트 디지털 사이드 미러","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":80640000,"fuel":"전기","qty":1,"id":"s0030","r":[0.014182,0.013342,0.012776],"m36":1143600,"m48":1075900,"m60":1030300},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":80990000,"fuel":"전기","qty":4,"id":"s0040","r":[0.014182,0.013342,0.012776],"m36":1148600,"m48":1080600,"m60":1034700},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":81060000,"fuel":"전기","qty":7,"id":"s0026","r":[0.014182,0.013342,0.012776],"m36":1149600,"m48":1081500,"m60":1035600},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (21인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":81080000,"fuel":"전기","qty":1,"id":"s0031","r":[0.014182,0.013342,0.012776],"m36":1149900,"m48":1081800,"m60":1035900},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":81690000,"fuel":"전기","qty":6,"id":"s0024","r":[0.014182,0.013342,0.012776],"m36":1158500,"m48":1089900,"m60":1043700},{"maker":"현대","model":"아이오닉 9","trim":"2WD 6인승 프레스티지 2WD (19인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":82180000,"fuel":"전기","qty":5,"id":"s0036","r":[0.014182,0.013342,0.012776],"m36":1165500,"m48":1096400,"m60":1049900},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":82690000,"fuel":"전기","qty":2,"id":"s0027","r":[0.014182,0.013342,0.012776],"m36":1172700,"m48":1103200,"m60":1056400},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/컴포트 플러스","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":82880000,"fuel":"전기","qty":5,"id":"s0025","r":[0.014182,0.013342,0.012776],"m36":1175400,"m48":1105800,"m60":1058900},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":83790000,"fuel":"전기","qty":5,"id":"s0029","r":[0.014182,0.013342,0.012776],"m36":1188300,"m48":1117900,"m60":1070500},{"maker":"현대","model":"아이오닉 9","trim":"AWD 6인승 HTRACⅠ 프레스티지 AWD (19인치)","year":"2027년형","option":"파노라마 선루프/빌트인 캠 2(카메라 클리닝 시스템 포함),  증강현실 내비게이션/플래티넘/컴포트 플러스/2열 프리미엄 릴렉션 시트","ext":"세레니티 화이트 펄","int":"머드 그레이/크리미 베이지 투톤","price":84980000,"fuel":"전기","qty":3,"id":"s0028","r":[0.014182,0.013342,0.012776],"m36":1205200,"m48":1133800,"m60":1085700},{"maker":"기아","model":"더 EV3","trim":"스탠다드 에어 (17인치)","year":"2026년형","option":"모니터링/드라이브 와이즈","ext":"스노우 화이트 펄","int":"미디움 그레이","price":44240000,"fuel":"전기","qty":1,"id":"s0001","r":[0.011643,0.011672,0.011617],"m36":515100,"m48":516400,"m60":513900},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I","ext":"셰일 그레이","int":"미디움 그레이","price":46940000,"fuel":"전기","qty":3,"id":"s0008","r":[0.011643,0.011672,0.011617],"m36":546500,"m48":547900,"m60":545300},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I","ext":"스노우 화이트 펄","int":"미디움 그레이","price":47020000,"fuel":"전기","qty":2,"id":"s0012","r":[0.011643,0.011672,0.011617],"m36":547500,"m48":548800,"m60":546200},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"드라이브 와이즈","ext":"스노우 화이트 펄","int":"미디움 그레이","price":47620000,"fuel":"전기","qty":1,"id":"s0002","r":[0.011643,0.011672,0.011617],"m36":554400,"m48":555800,"m60":553200},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈","ext":"셰일 그레이","int":"미디움 그레이","price":48030000,"fuel":"전기","qty":4,"id":"s0011","r":[0.011643,0.011672,0.011617],"m36":559200,"m48":560600,"m60":558000},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈","ext":"스노우 화이트 펄","int":"미디움 그레이","price":48110000,"fuel":"전기","qty":5,"id":"s0004","r":[0.011643,0.011672,0.011617],"m36":560100,"m48":561500,"m60":558900},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/빌트인 캠 2 플러스","ext":"셰일 그레이","int":"미디움 그레이","price":48480000,"fuel":"전기","qty":5,"id":"s0005","r":[0.011643,0.011672,0.011617],"m36":564500,"m48":565900,"m60":563200},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/빌트인 캠 2 플러스","ext":"프로스트 블루","int":"미디움 그레이","price":48480000,"fuel":"전기","qty":1,"id":"s0006","r":[0.011643,0.011672,0.011617],"m36":564500,"m48":565900,"m60":563200},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/빌트인 캠 2 플러스","ext":"스노우 화이트 펄","int":"미디움 그레이","price":48560000,"fuel":"전기","qty":4,"id":"s0007","r":[0.011643,0.011672,0.011617],"m36":565400,"m48":566800,"m60":564100},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/모니터링","ext":"셰일 그레이","int":"미디움 그레이","price":49070000,"fuel":"전기","qty":2,"id":"s0010","r":[0.011643,0.011672,0.011617],"m36":571300,"m48":572700,"m60":570000},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/모니터링","ext":"오로라 블랙 펄","int":"미디움 그레이","price":49070000,"fuel":"전기","qty":1,"id":"s0014","r":[0.011643,0.011672,0.011617],"m36":571300,"m48":572700,"m60":570000},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/모니터링","ext":"스노우 화이트 펄","int":"미디움 그레이","price":49150000,"fuel":"전기","qty":3,"id":"s0009","r":[0.011643,0.011672,0.011617],"m36":572300,"m48":573700,"m60":571000},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/빌트인 캠 2 플러스/모니터링/드라이브 와이즈","ext":"셰일 그레이","int":"미디움 그레이","price":49520000,"fuel":"전기","qty":3,"id":"s0003","r":[0.011643,0.011672,0.011617],"m36":576600,"m48":578000,"m60":575300},{"maker":"기아","model":"더 EV3","trim":"롱레인지 에어 2WD (17인치)","year":"2026년형","option":"컴포트 I/드라이브 와이즈/빌트인 캠 2 플러스/모니터링","ext":"스노우 화이트 펄","int":"미디움 그레이","price":49600000,"fuel":"전기","qty":3,"id":"s0013","r":[0.011643,0.011672,0.011617],"m36":577500,"m48":578900,"m60":576200},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"드라이브 와이즈/빌트인 캠 2 플러스","ext":"스노우 화이트 펄","int":"미디움 그레이","price":52220000,"fuel":"전기","qty":1,"id":"s0017","r":[0.011643,0.011672,0.011617],"m36":608000,"m48":609500,"m60":606600},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"드라이브 와이즈/빌트인 캠 2 플러스/헤드업 디스플레이","ext":"아이보리 실버","int":"미디움 그레이","price":52730000,"fuel":"전기","qty":1,"id":"s0020","r":[0.011643,0.011672,0.011617],"m36":613900,"m48":615500,"m60":612600},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"모니터링/드라이브 와이즈/빌트인 캠 2 플러스","ext":"셰일 그레이","int":"미디움 그레이","price":53180000,"fuel":"전기","qty":1,"id":"s0018","r":[0.011643,0.011672,0.011617],"m36":619200,"m48":620700,"m60":617800},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"모니터링/드라이브 와이즈/빌트인 캠 2 플러스/헤드업 디스플레이/하만/카돈 프리미엄 사운드","ext":"셰일 그레이","int":"미디움 그레이","price":54360000,"fuel":"전기","qty":4,"id":"s0016","r":[0.011643,0.011672,0.011617],"m36":632900,"m48":634500,"m60":631500},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"모니터링/드라이브 와이즈/빌트인 캠 2 플러스/헤드업 디스플레이/하만/카돈 프리미엄 사운드","ext":"스노우 화이트 펄","int":"미디움 그레이","price":54440000,"fuel":"전기","qty":2,"id":"s0015","r":[0.011643,0.011672,0.011617],"m36":633800,"m48":635400,"m60":632400},{"maker":"기아","model":"더 EV3","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"모니터링/드라이브 와이즈/와이드 선루프/빌트인 캠 2 플러스/헤드업 디스플레이/하만/카돈 프리미엄 사운드","ext":"스노우 화이트 펄","int":"미디움 그레이","price":55080000,"fuel":"전기","qty":1,"id":"s0019","r":[0.011643,0.011672,0.011617],"m36":641300,"m48":642900,"m60":639900},{"maker":"기아","model":"더 EV4","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"드라이브 와이즈/빌트인캠2 플러스","ext":"스노우 화이트 펄","int":"그레이","price":53580000,"fuel":"전기","qty":2,"id":"s0055","r":[0.011643,0.011672,0.011617],"m36":623800,"m48":625400,"m60":622400},{"maker":"기아","model":"더 EV4","trim":"롱레인지 어스 2WD (17인치)","year":"2026년형","option":"드라이브 와이즈/빌트인캠2 플러스","ext":"스노우 화이트 펄","int":"브라운","price":53580000,"fuel":"전기","qty":1,"id":"s0056","r":[0.011643,0.011672,0.011617],"m36":623800,"m48":625400,"m60":622400},{"maker":"기아","model":"더 EV5","trim":"롱레인지 어스 2WD (19인치)","year":"2026년형","option":"컴포트Ⅱ/스마트 커넥트/모니터링/파노라마 선루프/빌트인 캠2 플러스/드라이브 와이즈","ext":"스노우 화이트 펄","int":"누가 브라운","price":58140000,"fuel":"전기","qty":1,"id":"s0057","r":[0.011643,0.011672,0.011617],"m36":676900,"m48":678600,"m60":675400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"가솔린 1.0 프레스티지","year":"2027년형","option":"8인치 내비게이션","ext":"클리어 화이트","int":"블랙","price":18650000,"fuel":"가솔린","qty":3,"id":"s0180","r":[0.016061,0.015159,0.014566],"m36":299500,"m48":282700,"m60":271700},{"maker":"기아","model":"더 뉴 레이 PE","trim":"가솔린 1.0 프레스티지","year":"2027년형","option":"15인치 전면가공 휠/스타일/드라이브 와이즈/8인치 내비게이션","ext":"클리어 화이트","int":"블랙","price":19850000,"fuel":"가솔린","qty":7,"id":"s0181","r":[0.016061,0.015159,0.014566],"m36":318800,"m48":300900,"m60":289100},{"maker":"기아","model":"더 뉴 레이 PE","trim":"가솔린 1.0 시그니처","year":"2027년형","option":"8인치 내비게이션","ext":"클리어 화이트","int":"블랙","price":20050000,"fuel":"가솔린","qty":6,"id":"s0183","r":[0.016061,0.015159,0.014566],"m36":322000,"m48":303900,"m60":292000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"가솔린 1.0 시그니처","year":"2027년형","option":"스타일/8인치 내비게이션","ext":"클리어 화이트","int":"블랙","price":20550000,"fuel":"가솔린","qty":1,"id":"s0182","r":[0.016061,0.015159,0.014566],"m36":330100,"m48":311500,"m60":299300},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠 2 Plus","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":32170000,"fuel":"가솔린","qty":14,"id":"s0093","r":[0.016061,0.015159,0.014566],"m36":516700,"m48":487700,"m60":468600},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙 모노톤","price":32270000,"fuel":"가솔린","qty":25,"id":"s0086","r":[0.016061,0.015159,0.014566],"m36":518300,"m48":489200,"m60":470000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":32270000,"fuel":"가솔린","qty":4,"id":"s0098","r":[0.016061,0.015159,0.014566],"m36":518300,"m48":489200,"m60":470000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":33070000,"fuel":"가솔린","qty":16,"id":"s0096","r":[0.016061,0.015159,0.014566],"m36":531100,"m48":501300,"m60":481700},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙 모노톤","price":33170000,"fuel":"가솔린","qty":29,"id":"s0097","r":[0.016061,0.015159,0.014566],"m36":532700,"m48":502800,"m60":483200},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":33170000,"fuel":"가솔린","qty":8,"id":"s0099","r":[0.016061,0.015159,0.014566],"m36":532700,"m48":502800,"m60":483200},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠(보조배터리 포함)","ext":"아틀라스 화이트","int":"블랙 원톤","price":33300000,"fuel":"하이브리드","qty":7,"id":"s0144","r":[0.016061,0.015159,0.014566],"m36":534800,"m48":504800,"m60":485000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠(보조배터리 포함)","ext":"아틀라스 화이트","int":"캐쉬미어 베이지","price":33300000,"fuel":"하이브리드","qty":3,"id":"s0146","r":[0.016061,0.015159,0.014566],"m36":534800,"m48":504800,"m60":485000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"빌트인 캠(보조배터리 포함)","ext":"에코트로닉 그레이 펄","int":"블랙 원톤","price":33300000,"fuel":"하이브리드","qty":3,"id":"s0147","r":[0.016061,0.015159,0.014566],"m36":534800,"m48":504800,"m60":485000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어","ext":"아틀라스 화이트","int":"블랙 모노톤","price":33670000,"fuel":"가솔린","qty":4,"id":"s0095","r":[0.016061,0.015159,0.014566],"m36":540800,"m48":510400,"m60":490400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"선루프/빌트인 캠(보조배터리 포함)","ext":"아틀라스 화이트","int":"캐쉬미어 베이지","price":33750000,"fuel":"하이브리드","qty":4,"id":"s0145","r":[0.016061,0.015159,0.014566],"m36":542100,"m48":511600,"m60":491600},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":33870000,"fuel":"가솔린","qty":24,"id":"s0092","r":[0.016061,0.015159,0.014566],"m36":544000,"m48":513400,"m60":493400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":33970000,"fuel":"가솔린","qty":30,"id":"s0088","r":[0.016061,0.015159,0.014566],"m36":545600,"m48":515000,"m60":494800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘 Ⅱ/빌트인 캠 2 Plus","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":33970000,"fuel":"가솔린","qty":3,"id":"s0100","r":[0.016061,0.015159,0.014566],"m36":545600,"m48":515000,"m60":494800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":33970000,"fuel":"가솔린","qty":2,"id":"s0103","r":[0.016061,0.015159,0.014566],"m36":545600,"m48":515000,"m60":494800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘 Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙 모노톤","price":34070000,"fuel":"가솔린","qty":2,"id":"s0101","r":[0.016061,0.015159,0.014566],"m36":547200,"m48":516500,"m60":496300},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ/18인치 알로이 휠 & 타이어","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":34370000,"fuel":"가솔린","qty":10,"id":"s0087","r":[0.016061,0.015159,0.014566],"m36":552000,"m48":521000,"m60":500600},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":34370000,"fuel":"가솔린","qty":11,"id":"s0094","r":[0.016061,0.015159,0.014566],"m36":552000,"m48":521000,"m60":500600},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":34470000,"fuel":"가솔린","qty":18,"id":"s0089","r":[0.016061,0.015159,0.014566],"m36":553600,"m48":522500,"m60":502100},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ/18인치 알로이 휠 & 타이어","ext":"아틀라스 화이트","int":"블랙 모노톤","price":34470000,"fuel":"가솔린","qty":15,"id":"s0091","r":[0.016061,0.015159,0.014566],"m36":553600,"m48":522500,"m60":502100},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘 Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어","ext":"아틀라스 화이트","int":"블랙 모노톤","price":34570000,"fuel":"가솔린","qty":2,"id":"s0102","r":[0.016061,0.015159,0.014566],"m36":555200,"m48":524000,"m60":503500},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":34770000,"fuel":"가솔린","qty":3,"id":"s0090","r":[0.016061,0.015159,0.014566],"m36":558400,"m48":527100,"m60":506500},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘 Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":34870000,"fuel":"가솔린","qty":5,"id":"s0085","r":[0.016061,0.015159,0.014566],"m36":560000,"m48":528600,"m60":507900},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":37890000,"fuel":"하이브리드","qty":3,"id":"s0125","r":[0.016061,0.015159,0.014566],"m36":608600,"m48":574400,"m60":551900},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ","ext":"어비스 블랙 펄","int":"블랙 모노톤","price":37890000,"fuel":"하이브리드","qty":4,"id":"s0131","r":[0.016061,0.015159,0.014566],"m36":608600,"m48":574400,"m60":551900},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":37990000,"fuel":"하이브리드","qty":10,"id":"s0117","r":[0.016061,0.015159,0.014566],"m36":610200,"m48":575900,"m60":553400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ","ext":"아틀라스 화이트","int":"블랙/코냑","price":37990000,"fuel":"하이브리드","qty":1,"id":"s0123","r":[0.016061,0.015159,0.014566],"m36":610200,"m48":575900,"m60":553400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":37990000,"fuel":"하이브리드","qty":3,"id":"s0134","r":[0.016061,0.015159,0.014566],"m36":610200,"m48":575900,"m60":553400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/18인치 알로이 휠 & 타이어","ext":"아틀라스 화이트","int":"블랙 모노톤","price":38490000,"fuel":"하이브리드","qty":1,"id":"s0138","r":[0.016061,0.015159,0.014566],"m36":618200,"m48":583500,"m60":560600},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"에코트로닉 그레이 펄","int":"블랙/코냑","price":38540000,"fuel":"하이브리드","qty":3,"id":"s0120","r":[0.016061,0.015159,0.014566],"m36":619000,"m48":584200,"m60":561400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"어비스 블랙 펄","int":"블랙 모노톤","price":38540000,"fuel":"하이브리드","qty":3,"id":"s0124","r":[0.016061,0.015159,0.014566],"m36":619000,"m48":584200,"m60":561400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":38540000,"fuel":"하이브리드","qty":2,"id":"s0137","r":[0.016061,0.015159,0.014566],"m36":619000,"m48":584200,"m60":561400},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙 모노톤","price":38640000,"fuel":"하이브리드","qty":16,"id":"s0118","r":[0.016061,0.015159,0.014566],"m36":620600,"m48":585700,"m60":562800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙/코냑","price":38640000,"fuel":"하이브리드","qty":3,"id":"s0126","r":[0.016061,0.015159,0.014566],"m36":620600,"m48":585700,"m60":562800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":38640000,"fuel":"하이브리드","qty":2,"id":"s0136","r":[0.016061,0.015159,0.014566],"m36":620600,"m48":585700,"m60":562800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어","ext":"아틀라스 화이트","int":"블랙 모노톤","price":39140000,"fuel":"하이브리드","qty":2,"id":"s0130","r":[0.016061,0.015159,0.014566],"m36":628600,"m48":593300,"m60":570100},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅰ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":39340000,"fuel":"하이브리드","qty":1,"id":"s0121","r":[0.016061,0.015159,0.014566],"m36":631800,"m48":596400,"m60":573000},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":39540000,"fuel":"하이브리드","qty":2,"id":"s0115","r":[0.016061,0.015159,0.014566],"m36":635100,"m48":599400,"m60":575900},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘Ⅱ/빌트인 캠 2 Plus","ext":"아틀라스 화이트","int":"블랙/코냑","price":39540000,"fuel":"하이브리드","qty":2,"id":"s0119","r":[0.016061,0.015159,0.014566],"m36":635100,"m48":599400,"m60":575900},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"에코트로닉 그레이 펄","int":"초크 베이지 원톤","price":39840000,"fuel":"하이브리드","qty":3,"id":"s0116","r":[0.016061,0.015159,0.014566],"m36":639900,"m48":603900,"m60":580300},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙 모노톤","price":39840000,"fuel":"하이브리드","qty":4,"id":"s0129","r":[0.016061,0.015159,0.014566],"m36":639900,"m48":603900,"m60":580300},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"에코트로닉 그레이 펄","int":"블랙/코냑","price":39840000,"fuel":"하이브리드","qty":4,"id":"s0135","r":[0.016061,0.015159,0.014566],"m36":639900,"m48":603900,"m60":580300},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/파킹 어시스트Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":39940000,"fuel":"하이브리드","qty":8,"id":"s0122","r":[0.016061,0.015159,0.014566],"m36":641500,"m48":605500,"m60":581800},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어/Audio by BANG & OLUFSEN 사운드","ext":"아틀라스 화이트","int":"초크 베이지 원톤","price":41140000,"fuel":"하이브리드","qty":2,"id":"s0127","r":[0.016061,0.015159,0.014566],"m36":660700,"m48":623600,"m60":599200},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어/Audio by BANG & OLUFSEN 사운드","ext":"아틀라스 화이트","int":"블랙/코냑","price":41140000,"fuel":"하이브리드","qty":2,"id":"s0132","r":[0.016061,0.015159,0.014566],"m36":660700,"m48":623600,"m60":599200},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"와이드 선루프/플래티넘Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어/Audio by BANG & OLUFSEN 사운드","ext":"아틀라스 화이트","int":"블랙 모노톤","price":41140000,"fuel":"하이브리드","qty":2,"id":"s0133","r":[0.016061,0.015159,0.014566],"m36":660700,"m48":623600,"m60":599200},{"maker":"기아","model":"더 뉴 레이 PE","trim":"","year":"","option":"플래티넘Ⅱ/빌트인 캠 2 Plus/18인치 알로이 휠 & 타이어/Audio by BANG & OLUFSEN 사운드/파킹 어시스트Ⅱ","ext":"아틀라스 화이트","int":"블랙 모노톤","price":41540000,"fuel":"하이브리드","qty":3,"id":"s0128","r":[0.016061,0.015159,0.014566],"m36":667200,"m48":629700,"m60":605100},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 프레스티지","year":"2027년형","option":"","ext":"스노우 화이트 펄","int":"블랙","price":29520000,"fuel":"가솔린","qty":5,"id":"s0185","r":[0.014015,0.013442,0.013049],"m36":413700,"m48":396800,"m60":385200},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 프레스티지","year":"2027년형","option":"컴포트 I/빌트인 캠 2","ext":"스노우 화이트 펄","int":"블랙","price":31010000,"fuel":"가솔린","qty":1,"id":"s0184","r":[0.014015,0.013442,0.013049],"m36":434600,"m48":416800,"m60":404600},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2","ext":"스노우 화이트 펄","int":"블랙","price":34660000,"fuel":"가솔린","qty":3,"id":"s0191","r":[0.014015,0.013442,0.013049],"m36":485800,"m48":465900,"m60":452300},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"드라이브 와이즈/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":35350000,"fuel":"가솔린","qty":1,"id":"s0193","r":[0.014015,0.013442,0.013049],"m36":495400,"m48":475200,"m60":461300},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":35800000,"fuel":"가솔린","qty":3,"id":"s0192","r":[0.014015,0.013442,0.013049],"m36":501700,"m48":481200,"m60":467200},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":36240000,"fuel":"가솔린","qty":1,"id":"s0194","r":[0.014015,0.013442,0.013049],"m36":507900,"m48":487100,"m60":472900},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2","ext":"스노우 화이트 펄","int":"라운지 브라운","price":37010000,"fuel":"가솔린","qty":5,"id":"s0188","r":[0.014015,0.013442,0.013049],"m36":518700,"m48":497500,"m60":482900},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2026년형","option":"드라이브 와이즈/빌트인 캠 2/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":37980000,"fuel":"가솔린","qty":1,"id":"s0202","r":[0.014015,0.013442,0.013049],"m36":532300,"m48":510500,"m60":495600},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":38150000,"fuel":"가솔린","qty":2,"id":"s0189","r":[0.014015,0.013442,0.013049],"m36":534700,"m48":512800,"m60":497800},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"19인치 전면가공 휠/드라이브 와이즈/빌트인 캠 2/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":38400000,"fuel":"가솔린","qty":2,"id":"s0187","r":[0.014015,0.013442,0.013049],"m36":538200,"m48":516200,"m60":501100},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2/모니터링/KRELL 프리미엄 사운드","ext":"스노우 화이트 펄","int":"라운지 브라운","price":38740000,"fuel":"가솔린","qty":1,"id":"s0186","r":[0.014015,0.013442,0.013049],"m36":542900,"m48":520700,"m60":505500},{"maker":"기아","model":"더 뉴 스포티지","trim":"가솔린 1.6 터보 2WD 시그니처 X-Line","year":"2027년형","option":"프리미엄/드라이브 와이즈/빌트인 캠 2/모니터링/KRELL 프리미엄 사운드/파노라마 선루프","ext":"스노우 화이트 펄","int":"네이비 그레이","price":41120000,"fuel":"가솔린","qty":2,"id":"s0190","r":[0.014015,0.013442,0.013049],"m36":576300,"m48":552700,"m60":536600},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 프레스티지","year":"2027년형","option":"","ext":"스노우 화이트 펄","int":"블랙","price":35440000,"fuel":"하이브리드","qty":1,"id":"s0196","r":[0.014015,0.013442,0.013049],"m36":496700,"m48":476400,"m60":462500},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 프레스티지","year":"2027년형","option":"빌트인 캠 2","ext":"스노우 화이트 펄","int":"블랙","price":35890000,"fuel":"하이브리드","qty":10,"id":"s0195","r":[0.014015,0.013442,0.013049],"m36":503000,"m48":482400,"m60":468300},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 프레스티지","year":"2027년형","option":"컴포트 I/빌트인 캠 2","ext":"스노우 화이트 펄","int":"블랙","price":36930000,"fuel":"하이브리드","qty":3,"id":"s0197","r":[0.014015,0.013442,0.013049],"m36":517600,"m48":496400,"m60":481900},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2","ext":"스노우 화이트 펄","int":"블랙","price":40470000,"fuel":"하이브리드","qty":4,"id":"s0201","r":[0.014015,0.013442,0.013049],"m36":567200,"m48":544000,"m60":528100},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/빌트인 캠 2","ext":"스노우 화이트 펄","int":"라운지 브라운","price":41360000,"fuel":"하이브리드","qty":5,"id":"s0200","r":[0.014015,0.013442,0.013049],"m36":579700,"m48":556000,"m60":539700},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2","ext":"스노우 화이트 펄","int":"라운지 브라운","price":42820000,"fuel":"하이브리드","qty":7,"id":"s0198","r":[0.014015,0.013442,0.013049],"m36":600100,"m48":575600,"m60":558800},{"maker":"기아","model":"더 뉴 스포티지 HEV","trim":"가솔린 1.6 터보 2WD 시그니처","year":"2027년형","option":"드라이브 와이즈/빌트인 캠 2/모니터링","ext":"스노우 화이트 펄","int":"라운지 브라운","price":43960000,"fuel":"하이브리드","qty":5,"id":"s0199","r":[0.014015,0.013442,0.013049],"m36":616100,"m48":590900,"m60":573600},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"올리브 브라운","price":47690000,"fuel":"하이브리드","qty":1,"id":"s0210","r":[0.013842,0.013077,0.012572],"m36":660100,"m48":623600,"m60":599600},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/HUD + 빌트인 캠 2/KRELL 프리미엄 사운드","ext":"스노우 화이트 펄","int":"올리브 브라운","price":48330000,"fuel":"하이브리드","qty":3,"id":"s0212","r":[0.013842,0.013077,0.012572],"m36":669000,"m48":632000,"m60":607600},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 6인승 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"올리브 브라운","price":48530000,"fuel":"하이브리드","qty":6,"id":"s0206","r":[0.013842,0.013077,0.012572],"m36":671800,"m48":634600,"m60":610100},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 시그니처","year":"2027년형","option":"드라이브 와이즈/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"올리브 브라운","price":49320000,"fuel":"하이브리드","qty":3,"id":"s0207","r":[0.013842,0.013077,0.012572],"m36":682700,"m48":645000,"m60":620100},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/HUD + 빌트인 캠 2/파노라마 선루프/KRELL 프리미엄 사운드","ext":"스노우 화이트 펄","int":"올리브 브라운","price":49420000,"fuel":"하이브리드","qty":3,"id":"s0211","r":[0.013842,0.013077,0.012572],"m36":684100,"m48":646300,"m60":621300},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 6인승 노블레스","year":"2027년형","option":"스타일/드라이브 와이즈/HUD + 빌트인 캠 2/파노라마 선루프","ext":"스노우 화이트 펄","int":"올리브 브라운","price":49620000,"fuel":"하이브리드","qty":1,"id":"s0205","r":[0.013842,0.013077,0.012572],"m36":686800,"m48":648900,"m60":623800},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 시그니처","year":"2027년형","option":"컴포트/드라이브 와이즈/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"올리브 브라운","price":49920000,"fuel":"하이브리드","qty":12,"id":"s0208","r":[0.013842,0.013077,0.012572],"m36":691000,"m48":652800,"m60":627600},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 2WD 5인승 시그니처 X-Line","year":"2027년형","option":"컴포트/드라이브 와이즈/HUD + 빌트인 캠 2/스마트 커넥트/KRELL 프리미엄 사운드","ext":"스노우 화이트 펄","int":"올리브 브라운","price":52000000,"fuel":"하이브리드","qty":1,"id":"s0209","r":[0.013842,0.013077,0.012572],"m36":719800,"m48":680000,"m60":653700},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 블랙 에디션 2WD 5인승 2WD","year":"2027년형","option":"드라이브 와이즈/HUD + 빌트인 캠 2/스마트 커넥트/KRELL 프리미엄 사운드","ext":"스노우 화이트 펄","int":"블랙","price":52650000,"fuel":"하이브리드","qty":2,"id":"s0204","r":[0.013842,0.013077,0.012572],"m36":728800,"m48":688500,"m60":661900},{"maker":"기아","model":"더 뉴 쏘렌토 HEV","trim":"가솔린 1.6T 블랙 에디션 2WD 5인승 2WD","year":"2027년형","option":"드라이브 와이즈/HUD + 빌트인 캠 2/스마트 커넥트/KRELL 프리미엄 사운드/파노라마 선루프","ext":"스노우 화이트 펄","int":"블랙","price":53740000,"fuel":"하이브리드","qty":1,"id":"s0203","r":[0.013842,0.013077,0.012572],"m36":743900,"m48":702800,"m60":675600},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 프레스티지","year":"2027년형","option":"컨비니언스/드라이브 와이즈/12.3인치 클러스터","ext":"스노우 화이트 펄","int":"토프","price":44390000,"fuel":"하이브리드","qty":4,"id":"s0215","r":[0.013842,0.013077,0.012572],"m36":614400,"m48":580500,"m60":558100},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 프레스티지","year":"2027년형","option":"컨비니언스/스타일 (9인승)/모니터링 팩/드라이브 와이즈/12.3인치 클러스터","ext":"오로라 블랙 펄","int":"토프","price":45910000,"fuel":"하이브리드","qty":3,"id":"s0216","r":[0.013842,0.013077,0.012572],"m36":635500,"m48":600400,"m60":577200},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 프레스티지","year":"2027년형","option":"컨비니언스/스타일 (9인승)/모니터링 팩/드라이브 와이즈/12.3인치 클러스터","ext":"스노우 화이트 펄","int":"토프","price":45990000,"fuel":"하이브리드","qty":8,"id":"s0214","r":[0.013842,0.013077,0.012572],"m36":636600,"m48":601400,"m60":578200},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"스타일 (9인승)/드라이브 와이즈","ext":"스노우 화이트 펄","int":"토프","price":47290000,"fuel":"하이브리드","qty":1,"id":"s0226","r":[0.013842,0.013077,0.012572],"m36":654600,"m48":618400,"m60":594500},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"드라이브 와이즈/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":47790000,"fuel":"하이브리드","qty":7,"id":"s0224","r":[0.013842,0.013077,0.012572],"m36":661500,"m48":624900,"m60":600800},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"스타일 (9인승)/드라이브 와이즈/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":48490000,"fuel":"하이브리드","qty":4,"id":"s0223","r":[0.013842,0.013077,0.012572],"m36":671200,"m48":634100,"m60":609600},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"드라이브 와이즈/HUD + 빌트인 캠 2/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":48990000,"fuel":"하이브리드","qty":4,"id":"s0222","r":[0.013842,0.013077,0.012572],"m36":678100,"m48":640600,"m60":615900},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"스타일 (9인승)/드라이브 와이즈/HUD + 빌트인 캠 2/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":49690000,"fuel":"하이브리드","qty":3,"id":"s0221","r":[0.013842,0.013077,0.012572],"m36":687800,"m48":649800,"m60":624700},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"스타일 (9인승)/컴포트 (9인승)/드라이브 와이즈/모니터링 팩","ext":"오로라 블랙 펄","int":"토프","price":49870000,"fuel":"하이브리드","qty":1,"id":"s0227","r":[0.013842,0.013077,0.012572],"m36":690300,"m48":652100,"m60":627000},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 노블레스","year":"2027년형","option":"스타일 (9인승)/컴포트 (9인승)/스마트커넥트/드라이브 와이즈/HUD + 빌트인 캠 2/모니터링 팩","ext":"오로라 블랙 펄","int":"토프","price":51820000,"fuel":"하이브리드","qty":2,"id":"s0225","r":[0.013842,0.013077,0.012572],"m36":717300,"m48":677700,"m60":651500},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 시그니처 X-Line","year":"2026년형","option":"컴포트 (9인승)/드라이브 와이즈/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":53000000,"fuel":"하이브리드","qty":1,"id":"s0229","r":[0.013842,0.013077,0.012572],"m36":733600,"m48":693100,"m60":666300},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 시그니처 X-Line","year":"2027년형","option":"컴포트 (9인승)/드라이브 와이즈/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":53360000,"fuel":"하이브리드","qty":6,"id":"s0218","r":[0.013842,0.013077,0.012572],"m36":738600,"m48":697800,"m60":670800},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 7인승 노블레스","year":"2027년형","option":"스타일 (7인승)/컴포트 (7인승)/드라이브 와이즈/HUD + 빌트인 캠 2/모니터링 팩","ext":"스노우 화이트 펄","int":"코튼 베이지","price":53390000,"fuel":"하이브리드","qty":1,"id":"s0228","r":[0.013842,0.013077,0.012572],"m36":739000,"m48":698200,"m60":671200},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 시그니처 X-Line","year":"2027년형","option":"컴포트 (9인승)/드라이브 와이즈/모니터링 팩/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"코튼 베이지","price":54560000,"fuel":"하이브리드","qty":5,"id":"s0217","r":[0.013842,0.013077,0.012572],"m36":755200,"m48":713500,"m60":685900},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 시그니처 X-Line","year":"2027년형","option":"컴포트 (9인승)/스마트커넥트/모니터링 팩/듀얼 선루프/HUD + 빌트인 캠 2","ext":"오로라 블랙 펄","int":"토프","price":55280000,"fuel":"하이브리드","qty":1,"id":"s0220","r":[0.013842,0.013077,0.012572],"m36":765200,"m48":722900,"m60":695000},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 9인승 시그니처 X-Line","year":"2027년형","option":"컴포트 (9인승)/스마트커넥트/드라이브 와이즈/모니터링 팩/HUD + 빌트인 캠 2","ext":"스노우 화이트 펄","int":"코튼 베이지","price":55310000,"fuel":"하이브리드","qty":1,"id":"s0219","r":[0.013842,0.013077,0.012572],"m36":765600,"m48":723300,"m60":695400},{"maker":"기아","model":"더 뉴 카니발 HEV","trim":"가솔린 1.6 터보 블랙 에디션 7인승 2WD","year":"2027년형","option":"컴포트 (7인승)/스마트커넥트/드라이브 와이즈/HUD + 빌트인 캠 2/BOSE 프리미엄 사운드/듀얼 선루프/모니터링 팩","ext":"스노우 화이트 펄","int":"블랙","price":60190000,"fuel":"하이브리드","qty":1,"id":"s0213","r":[0.013842,0.013077,0.012572],"m36":833100,"m48":787100,"m60":756700},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 트렌디 2WD","year":"2026년형","option":"컨비니언스/12.3인치 내비게이션/드라이브 와이즈/12.3인치 클러스터/빌트인 캠 2 플러스","ext":"스노우 화이트 펄","int":"그레이","price":28970000,"fuel":"가솔린","qty":5,"id":"s0237","r":[0.016061,0.015159,0.014566],"m36":465300,"m48":439200,"m60":422000},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 트렌디 2WD","year":"2027년형","option":"컨비니언스/드라이브 와이즈/빌트인 캠 2 플러스/12.3인치 클러스터/12.3인치 내비게이션","ext":"스노우 화이트 펄","int":"그레이","price":29650000,"fuel":"가솔린","qty":2,"id":"s0233","r":[0.016061,0.015159,0.014566],"m36":476200,"m48":449500,"m60":431900},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 프레스티지 2WD","year":"2027년형","option":"빌트인 캠 2 플러스/12.3인치 클러스터/드라이브 와이즈","ext":"스노우 화이트 펄","int":"그레이","price":31500000,"fuel":"가솔린","qty":4,"id":"s0231","r":[0.016061,0.015159,0.014566],"m36":505900,"m48":477500,"m60":458800},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 프레스티지 2WD","year":"2026년형","option":"스타일/빌트인 캠 2 플러스/12.3인치 클러스터/드라이브 와이즈","ext":"스노우 화이트 펄","int":"그레이","price":31810000,"fuel":"가솔린","qty":1,"id":"s0236","r":[0.016061,0.015159,0.014566],"m36":510900,"m48":482200,"m60":463300},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 프레스티지 2WD","year":"2027년형","option":"스타일/빌트인 캠 2 플러스/12.3인치 클러스터/드라이브 와이즈","ext":"스노우 화이트 펄","int":"그레이","price":32390000,"fuel":"가솔린","qty":5,"id":"s0232","r":[0.016061,0.015159,0.014566],"m36":520200,"m48":491000,"m60":471800},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 프레스티지 2WD","year":"2027년형","option":"스타일/빌트인 캠 2 플러스/12.3인치 클러스터/모니터링/드라이브 와이즈","ext":"스노우 화이트 펄","int":"그레이","price":33430000,"fuel":"가솔린","qty":4,"id":"s0230","r":[0.016061,0.015159,0.014566],"m36":536900,"m48":506800,"m60":486900},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 시그니처 2WD","year":"2027년형","option":"빌트인 캠 2 플러스/드라이브 와이즈/모니터링","ext":"스노우 화이트 펄","int":"브라운","price":34110000,"fuel":"가솔린","qty":3,"id":"s0234","r":[0.016061,0.015159,0.014566],"m36":547800,"m48":517100,"m60":496800},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 시그니처 2WD","year":"2027년형","option":"빌트인 캠 2 플러스/드라이브 와이즈/모니터링/헤드업 디스플레이","ext":"스노우 화이트 펄","int":"브라운","price":34700000,"fuel":"가솔린","qty":2,"id":"s0235","r":[0.016061,0.015159,0.014566],"m36":557300,"m48":526000,"m60":505400},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 시그니처 2WD","year":"2026년형","option":"스타일/드라이브 와이즈/모니터링/파노라마 선루프","ext":"스노우 화이트 펄","int":"브라운","price":35340000,"fuel":"가솔린","qty":5,"id":"s0238","r":[0.016061,0.015159,0.014566],"m36":567600,"m48":535700,"m60":514800},{"maker":"기아","model":"디 올 뉴 셀토스","trim":"가솔린 1.6 터보 시그니처 2WD","year":"2026년형","option":"드라이브 와이즈/모니터링/하만카돈 프리미엄 사운드/파노라마 선루프/헤드업 디스플레이","ext":"스노우 화이트 펄","int":"브라운","price":35930000,"fuel":"가솔린","qty":2,"id":"s0239","r":[0.016061,0.015159,0.014566],"m36":577100,"m48":544700,"m60":523400},{"maker":"테슬라","model":"New Model 3","trim":"전기 RWD","year":"2027년형","option":"","ext":"Stealth Grey","int":"All Black","price":46990000,"fuel":"전기","qty":11,"id":"s0058","r":[0.017658,0.015954,0.014893],"m36":829700,"m48":749700,"m60":699800},{"maker":"테슬라","model":"New Model Y","trim":"전기 L AWD","year":"2026년형","option":"","ext":"Stealth Grey","int":"All Black","price":69990000,"fuel":"전기","qty":1,"id":"s0061","r":[0.017658,0.015954,0.014893],"m36":1235900,"m48":1116600,"m60":1042400},{"maker":"테슬라","model":"New Model Y","trim":"전기 L Premium AWD","year":"2027년형","option":"","ext":"Stealth Grey","int":"All Black","price":72990000,"fuel":"전기","qty":22,"id":"s0059","r":[0.017658,0.015954,0.014893],"m36":1288900,"m48":1164500,"m60":1087000},{"maker":"테슬라","model":"New Model Y","trim":"전기 L Premium AWD","year":"2027년형","option":"","ext":"Pearl White Multi-Coat","int":"All Black","price":74276000,"fuel":"전기","qty":13,"id":"s0060","r":[0.017658,0.015954,0.014893],"m36":1311600,"m48":1185000,"m60":1106200},{"maker":"르노코리아","model":"그랑 콜레오스","trim":"E-Tech 가솔린 1.5 터보 HEV 아이코닉","year":"2027년형","option":"12.3” 동승석 디스플레이+FULL 오토 파킹 보조+후방 긴급 제동 보조+8 스피커/증강현실 헤드업 디스플레이(AR-HUD)+솔라 윈드 쉴드 글라스+이중접합 차음 글래스(1열 사이드 윈도우)","ext":"클라우드 펄","int":"퀼팅 라이트 브라운","price":46450000,"fuel":"하이브리드","qty":1,"id":"s0021","r":[0.014015,0.013442,0.013049],"m36":651000,"m48":624400,"m60":606100},{"maker":"르노코리아","model":"그랑 콜레오스","trim":"E-Tech 가솔린 1.5 터보 HEV 아이코닉","year":"2027년형","option":"BOSE® 프리미엄 사운드  시스템(10 스피커)+액티브 노이즈 캔슬레이션/증강현실 헤드업 디스플레이(AR-HUD)+솔라 윈드 쉴드 글라스+이중접합 차음 글래스(1열 사이드 윈도우)/20” 투톤 하이랜드 알로이 휠 &  245/45 R20 타이어","ext":"클라우드 펄","int":"퀼팅 라이트 브라운","price":46600000,"fuel":"하이브리드","qty":2,"id":"s0022","r":[0.014015,0.013442,0.013049],"m36":653100,"m48":626400,"m60":608100},{"maker":"르노코리아","model":"그랑 콜레오스","trim":"E-Tech 가솔린 1.5 터보 HEV 아이코닉","year":"2027년형","option":"12.3” 동승석 디스플레이+FULL 오토 파킹 보조+후방 긴급 제동 보조+8 스피커/증강현실 헤드업 디스플레이(AR-HUD)+솔라 윈드 쉴드 글라스+이중접합 차음 글래스(1열 사이드 윈도우)/20” 투톤 하이랜드 알로이 휠 &  245/45 R20 타이어","ext":"클라우드 펄","int":"퀼팅 라이트 브라운","price":46900000,"fuel":"하이브리드","qty":3,"id":"s0023","r":[0.014015,0.013442,0.013049],"m36":657300,"m48":630400,"m60":612000}],"meta":{"makers":["현대","기아","테슬라","르노코리아"],"fuels":["가솔린","전기","하이브리드"],"models":["New Model 3","New Model Y","그랑 콜레오스","더 EV3","더 EV4","더 EV5","더 뉴 그랜저","더 뉴 레이 PE","더 뉴 스포티지","더 뉴 스포티지 HEV","더 뉴 쏘렌토 HEV","더 뉴 아반떼","더 뉴 카니발 HEV","더 뉴 투싼","디 올 뉴 셀토스","디 올 뉴 아반떼","디 올 뉴 투싼","아이오닉 9"],"colors":["Pearl White Multi-Coat","Stealth Grey","세레니티 화이트 펄","셀라돈 그레이 메탈릭","셰일 그레이","스노우 화이트 펄","아이보리 실버","아틀라스 화이트","어비스 블랙 펄","에코트로닉 그레이 펄","오로라 블랙 펄","크리미 화이트 펄","클라우드 펄","클리어 화이트","프로스트 블루"]}};
+const OFFLINE = false;
+const API_URL = 'https://api.web3forms.com/submit';
+const CARS = DATA.cars;
+const won = n => n.toLocaleString('ko-KR');
+const PAGE = 24;
+
+/* ── 예상 월 렌탈료 계산 (BNK 실측 요율, 수수료 1% 반영) ──
+   기본 = 차량가 × 기간요율  ·  보증금: 예치액의 월 0.4673% 이자분만큼 차감
+   선납금: 선납액 ÷ 기간만큼 차감  ·  주행거리: 잔존가치 증감분을 기간으로 나눠 반영 */
+function estimate(car, term, depPct, prePct, km) {
+  const n = term;
+  const idx = term === 36 ? 0 : term === 48 ? 1 : 2;
+  let m = car.price * car.r[idx];
+  m -= 0.004673 * (depPct / 100) * car.price;
+  m -= (prePct / 100) * car.price / n;
+  const kmStep = km === 1 ? -0.03 : km === 3 ? 0.035 : 0;
+  m += kmStep * car.price * 0.95 / n;
+  m = Math.max(0, Math.round(m / 10) * 10);
+  return {
+    monthly: m,
+    deposit: Math.round(car.price * depPct / 100),
+    prepay: Math.round(car.price * prePct / 100)
+  };
+}
+
+const state = { makers: new Set(), fuels: new Set(), model: '', color: '', q: '', sort: 'price-asc', shown: PAGE };
+let active = null;
+const optState = { term: 36, dep: 0, pre: 0, km: 2 };
+
+function chips(el, list, key) {
+  el.innerHTML = list.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const v = b.dataset.v;
+    if (state[key].has(v)) state[key].delete(v); else state[key].add(v);
+    b.classList.toggle('on');
+    state.shown = PAGE; refreshDependent(); render();
+  });
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const optionsFor = (list, allLabel) =>
+  `<option value="">${allLabel}</option>` + list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+
+/* 제조사·연료 선택 → 차종 목록, 제조사·연료·차종 선택 → 외장색 목록을 다시 채운다.
+   선택해 둔 차종·외장색이 새 목록에 없으면 '전체'로 되돌린다. */
+function refreshDependent() {
+  const base = CARS.filter(c =>
+    (!state.makers.size || state.makers.has(c.maker)) &&
+    (!state.fuels.size || state.fuels.has(c.fuel)));
+  const uniq = arr => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+
+  const models = uniq(base.map(c => c.model));
+  if (state.model && !models.includes(state.model)) state.model = '';
+  const ms = document.getElementById('f-model');
+  ms.innerHTML = optionsFor(models, '전체 차종');
+  ms.value = state.model;
+
+  const colors = uniq(base.filter(c => !state.model || c.model === state.model).map(c => c.ext));
+  if (state.color && !colors.includes(state.color)) state.color = '';
+  const cs = document.getElementById('f-color');
+  cs.innerHTML = optionsFor(colors, '외장색 전체');
+  cs.value = state.color;
+}
+
+function initFilters() {
+  chips(document.getElementById('f-maker'), DATA.meta.makers, 'makers');
+  chips(document.getElementById('f-fuel'), DATA.meta.fuels, 'fuels');
+  const ms = document.getElementById('f-model');
+  const cs = document.getElementById('f-color');
+  ms.onchange = e => { state.model = e.target.value; state.shown = PAGE; refreshDependent(); render(); };
+  cs.onchange = e => { state.color = e.target.value; state.shown = PAGE; render(); };
+  document.getElementById('f-sort').onchange = e => { state.sort = e.target.value; render(); };
+  document.getElementById('f-q').oninput = e => { state.q = e.target.value.trim().toLowerCase(); state.shown = PAGE; render(); };
+  document.getElementById('btn-reset').onclick = () => {
+    state.makers.clear(); state.fuels.clear(); state.model = ''; state.color = ''; state.q = ''; state.sort = 'price-asc'; state.shown = PAGE;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    document.getElementById('f-q').value = '';
+    document.getElementById('f-sort').value = 'price-asc';
+    refreshDependent();
+    render();
+  };
+  document.getElementById('btn-more').onclick = () => { state.shown += PAGE; render(); };
+}
+
+function filtered() {
+  const q = state.q;
+  let out = CARS.filter(c =>
+    (!state.makers.size || state.makers.has(c.maker)) &&
+    (!state.fuels.size || state.fuels.has(c.fuel)) &&
+    (!state.model || c.model === state.model) &&
+    (!state.color || c.ext === state.color) &&
+    (!q || (c.model + ' ' + c.trim + ' ' + c.option + ' ' + c.ext + ' ' + c.int + ' ' + c.maker).toLowerCase().includes(q))
+  );
+  const s = state.sort;
+  out.sort((a, b) => {
+    if (s === 'price-asc') return a.price - b.price;
+    if (s === 'price-desc') return b.price - a.price;
+    if (s === 'm36-asc') return a.m36 - b.m36;
+    if (s === 'm36-desc') return b.m36 - a.m36;
+    if (s === 'qty-desc') return b.qty - a.qty;
+    return 0;
+  });
+  return out;
+}
+
+function cardHTML(c) {
+  return `<article class="card">
+    <div class="card-top">
+      <span class="tag maker">${c.maker}</span>
+      <span class="tag now">즉시출고</span>
+      ${c.qty > 1 ? `<span class="tag qty">재고 ${c.qty}대</span>` : ''}
+      <span class="tag">${c.fuel}</span>
+    </div>
+    <h3>${c.model}</h3>
+    <div class="trim">${c.trim}${c.year ? ' · ' + c.year : ''}</div>
+    ${c.option ? `<div class="opt">${c.option}</div>` : '<div class="opt">옵션 없음</div>'}
+    <div class="spec">
+      <span>외장 ${c.ext || '-'}</span>
+      <span>내장 ${c.int || '-'}</span>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="msrp">신차가 ${won(c.price)}원</div>
+        <div class="mon">${won(c.m36)}원 <small>/월 · 36개월</small></div>
+      </div>
+    </div>
+    <button class="btn-quote" type="button" data-id="${c.id}">조건별 견적 계산</button>
+  </article>`;
+}
+
+function render() {
+  const list = filtered();
+  const assets = list.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('result-count').textContent = `차량 ${won(assets)}대 · ${won(list.length)}종`;
+  const grid = document.getElementById('grid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 재고가 없습니다. 필터를 바꾸거나 전화로 문의해 주세요.</div>';
+    document.getElementById('btn-more').style.display = 'none';
+    return;
+  }
+  grid.innerHTML = list.slice(0, state.shown).map(cardHTML).join('');
+  grid.querySelectorAll('.btn-quote').forEach(b => b.onclick = () => openModal(b.dataset.id));
+  document.getElementById('btn-more').style.display = list.length > state.shown ? 'block' : 'none';
+}
+
+function openModal(id) {
+  active = CARS.find(c => c.id === id);
+  if (!active) return;
+  optState.term = 36; optState.dep = 0; optState.pre = 0; optState.km = 2;
+  document.getElementById('m-maker').textContent = active.maker;
+  document.getElementById('m-name').textContent = active.model;
+  document.getElementById('m-trim').textContent = active.trim + (active.year ? ' · ' + active.year : '');
+  document.getElementById('m-spec').innerHTML = [
+    ['연료', active.fuel],
+    ['옵션', active.option || '옵션 없음'],
+    ['외장색', active.ext || '-'],
+    ['내장색', active.int || '-'],
+    ['신차가', won(active.price) + '원'],
+    ['출고', '즉시출고 가능' + (active.qty > 1 ? ` (재고 ${active.qty}대)` : '')]
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  buildOpts();
+  recompute();
+  document.getElementById('status').style.display = 'none';
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modal').scrollTop = 0;
+}
+
+function buildOpts() {
+  const mk = (elId, list, key) => {
+    const el = document.getElementById(elId);
+    el.innerHTML = list.map(([v, l]) => `<button type="button" class="opt-btn${optState[key] === v ? ' on' : ''}" data-v="${v}">${l}</button>`).join('');
+    el.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {
+      optState[key] = Number(b.dataset.v);
+      buildOpts(); recompute();
+    });
+  };
+  mk('opt-term', [[36, '36개월'], [48, '48개월'], [60, '60개월']], 'term');
+  mk('opt-dep', [[0, '없음'], [10, '10%'], [20, '20%'], [30, '30%']], 'dep');
+  mk('opt-pre', [[0, '없음'], [10, '10%'], [20, '20%'], [30, '30%']], 'pre');
+  mk('opt-km', [[1, '1만km'], [2, '2만km'], [3, '3만km']], 'km');
+}
+
+function summaryText() {
+  const r = estimate(active, optState.term, optState.dep, optState.pre, optState.km);
+  return `[현대오토장기렌트 선구매 상담]\n${active.maker} ${active.model} ${active.trim}${active.year ? ' ' + active.year : ''}\n옵션: ${active.option || '없음'}\n외장 ${active.ext} / 내장 ${active.int}\n신차가 ${won(active.price)}원 · 즉시출고${active.qty > 1 ? ' (재고 ' + active.qty + '대)' : ''}\n조건: ${optState.term}개월 / 보증금 ${optState.dep ? optState.dep + '%(' + won(r.deposit) + '원)' : '없음'} / 선납금 ${optState.pre ? optState.pre + '%(' + won(r.prepay) + '원)' : '없음'} / 약정 연 ${optState.km}만km\n예상 월 렌탈료: ${won(r.monthly)}원 (수수료 1% 기준, 심사·조건에 따라 변동)`;
+}
+
+function recompute() {
+  const r = estimate(active, optState.term, optState.dep, optState.pre, optState.km);
+  const ct = document.getElementById('copy-text');
+  if (ct) ct.textContent = summaryText();
+  document.getElementById('calc-mon').innerHTML = `${won(r.monthly)}원 <small>/월</small>`;
+  document.getElementById('calc-sub').innerHTML =
+    `<span>계약기간 <b>${optState.term}개월</b></span>` +
+    `<span>보증금 <b>${optState.dep ? won(r.deposit) + '원' : '없음'}</b></span>` +
+    `<span>선납금 <b>${optState.pre ? won(r.prepay) + '원' : '없음'}</b></span>` +
+    `<span>약정거리 <b>연 ${optState.km}만km</b></span>`;
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function submit() {
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const region = document.getElementById('c-region').value.trim();
+  const st = document.getElementById('status');
+  const btn = document.getElementById('btn-submit');
+  if (!name || !phone) {
+    st.style.display = 'block'; st.style.background = 'var(--brand-soft)'; st.style.color = 'var(--brand)';
+    st.textContent = '성함과 연락처를 입력해 주세요.';
+    return;
+  }
+  const r = estimate(active, optState.term, optState.dep, optState.pre, optState.km);
+  const cond = `${optState.term}개월 / 보증금 ${optState.dep ? optState.dep + '%(' + won(r.deposit) + '원)' : '없음'} / 선납금 ${optState.pre ? optState.pre + '%(' + won(r.prepay) + '원)' : '없음'} / 약정 연 ${optState.km}만km / 예상 월 ${won(r.monthly)}원`;
+  const carInfo = `${active.maker} ${active.model} ${active.trim}${active.year ? ' ' + active.year : ''} / 옵션: ${active.option || '없음'} / 외장 ${active.ext} / 내장 ${active.int} / 신차가 ${won(active.price)}원 / 즉시출고${active.qty > 1 ? ' (재고 ' + active.qty + '대)' : ''}`;
+  btn.disabled = true; btn.textContent = '접수 중…';
+  st.style.display = 'none';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: '756e3baf-9e6b-4c5a-9955-d63ce3e8b38a',
+        subject: `[현대오토장기렌트 상담신청] 선구매 즉시출고 ${active.model} - ${name}`,
+        from_name: '현대오토장기렌트 선구매',
+        상담구분: '[현대오토장기렌트 선구매 상담] 즉시출고 재고',
+        차종: `${active.maker} ${active.model} ${active.trim}`,
+        차량정보: carInfo,
+        조건: cond,
+        성함: name,
+        연락처: phone,
+        희망지역: region || '-',
+        message: `[현대오토장기렌트 선구매 상담]\n${carInfo}\n조건: ${cond}\n성함: ${name}\n연락처: ${phone}\n희망지역: ${region || '-'}`
+      })
+    });
+    const data = await res.json();
+    if (data && data.success) {
+      st.style.display = 'block'; st.style.background = 'var(--ok-soft)'; st.style.color = 'var(--ok)';
+      st.textContent = '✅ 상담 신청이 접수되었습니다. 담당자가 바로 연락드리겠습니다.';
+      document.getElementById('c-name').value = '';
+      document.getElementById('c-phone').value = '';
+    } else { throw new Error((data && data.message) || 'fail'); }
+  } catch (e) {
+    st.style.display = 'block'; st.style.background = 'var(--brand-soft)'; st.style.color = 'var(--brand)';
+    st.textContent = '접수 중 오류가 발생했습니다. 전화(010-7377-8885)로 문의해 주세요.';
+  } finally {
+    btn.disabled = false; btn.textContent = '바로 상담신청하기';
+  }
+}
+
+document.getElementById('m-close').onclick = closeModal;
+document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+document.getElementById('btn-submit').onclick = submit;
+if (OFFLINE) {
+  document.getElementById('online-form').style.display = 'none';
+  document.getElementById('offline-contact').style.display = 'block';
+}
+if (!OFFLINE) { document.getElementById('btn-sms').href = 'sms:010-7377-8885?body=' + encodeURIComponent('[현대오토장기렌트 선구매 문의]\n즉시출고 재고 견적 문의드립니다.'); }
+document.getElementById('st-assets').textContent = won(DATA.totalAssets);
+document.getElementById('st-groups').textContent = won(CARS.length);
+document.getElementById('st-date').textContent = DATA.generated;
+initFilters();
+refreshDependent();
+render();
+</script>
+</body>
+</html>
