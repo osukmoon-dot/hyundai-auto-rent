@@ -54,50 +54,78 @@
   /* hero */
   .hero{
     background:
-      radial-gradient(900px 420px at 12% 0%, rgba(64,110,180,.35), transparent 62%),
-      radial-gradient(760px 460px at 92% 8%, rgba(184,150,79,.30), transparent 65%),
-      radial-gradient(900px 600px at 60% 120%, rgba(30,74,130,.55), transparent 70%),
-      linear-gradient(160deg,#08152a 0%,#12294a 55%,#0a1b33 100%);
-    color:#fff;padding:96px 0 84px;position:relative;overflow:hidden;
+      radial-gradient(960px 560px at 50% 120%, rgba(255,201,102,.52), transparent 70%),
+      radial-gradient(680px 380px at 14% 2%, rgba(255,42,140,.26), transparent 64%),
+      radial-gradient(560px 320px at 86% -4%, rgba(255,206,120,.24), transparent 62%),
+      radial-gradient(760px 420px at 94% 58%, rgba(255,150,50,.26), transparent 66%),
+      linear-gradient(180deg,#0a0620 0%,#160c30 42%,#20113a 66%,#08030f 100%);
+    color:#fff;padding:96px 0 96px;position:relative;overflow:hidden;
   }
   .hero:before{
     content:"";position:absolute;inset:0;
     background-image:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
     background-size:64px 64px;
-    mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
-    -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,0) 78%);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,0) 78%);
     pointer-events:none;
   }
   .hero:after{
-    content:"";position:absolute;inset:auto -12% -55% 45%;
-    height:520px;background:radial-gradient(closest-side,rgba(184,150,79,.22),transparent);
-    pointer-events:none;
+    content:"";position:absolute;left:50%;bottom:-40%;width:1200px;height:1000px;
+    transform:translateX(-50%);
+    background:conic-gradient(from 200deg at 50% 100%,
+      rgba(255,214,140,0) 0deg,
+      rgba(255,214,140,.16) 24deg,
+      rgba(255,214,140,0) 46deg,
+      rgba(255,214,140,.12) 68deg,
+      rgba(255,214,140,0) 90deg);
+    filter:blur(10px);pointer-events:none;
   }
-  .hero .wrap{position:relative;z-index:2;}
+  .hero .wrap{position:relative;z-index:3;}
+  .skyline{
+    position:absolute;left:0;right:0;bottom:0;width:100%;height:min(300px,42%);
+    z-index:1;pointer-events:none;opacity:.85;
+  }
+  .neon-dots{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(2.2px 2.2px at 12% 32%, rgba(255,214,120,.95), transparent 60%),
+      radial-gradient(2px 2px at 28% 18%, rgba(255,232,170,.9), transparent 60%),
+      radial-gradient(1.8px 1.8px at 44% 44%, rgba(255,196,90,.85), transparent 60%),
+      radial-gradient(2.2px 2.2px at 63% 22%, rgba(255,224,150,.9), transparent 60%),
+      radial-gradient(1.8px 1.8px at 76% 38%, rgba(255,120,190,.7), transparent 60%),
+      radial-gradient(2px 2px at 88% 16%, rgba(255,236,190,.85), transparent 60%),
+      radial-gradient(1.6px 1.6px at 52% 12%, rgba(255,255,255,.75), transparent 60%);
+    opacity:.8;animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.45;}to{opacity:.9;}}
   .hero-chart{
-    position:absolute;right:-40px;bottom:-10px;width:min(720px,72%);height:auto;
-    opacity:.5;pointer-events:none;z-index:1;
+    position:absolute;right:-40px;bottom:120px;width:min(720px,70%);height:auto;
+    opacity:.55;pointer-events:none;z-index:2;
   }
   .hero-chart path.line{
-    fill:none;stroke:url(#goldline);stroke-width:2.4;
+    fill:none;stroke:url(#goldline);stroke-width:2.6;
     stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:1400;stroke-dashoffset:1400;
-    animation:draw 2.6s ease-out forwards .2s;
+    animation:draw 2.8s ease-out forwards .25s;
+    filter:drop-shadow(0 0 6px rgba(255,180,90,.55));
   }
-  .hero-chart path.area{fill:url(#goldfade);opacity:.55;}
+  .hero-chart path.area{fill:url(#goldfade);opacity:.5;}
   @keyframes draw{to{stroke-dashoffset:0;}}
   @media (prefers-reduced-motion: reduce){
     .hero-chart path.line{animation:none;stroke-dashoffset:0;}
+    .neon-dots{animation:none;}
   }
   @media(max-width:760px){
-    .hero-chart{width:135%;right:-30%;opacity:.32;bottom:-30px;}
+    .hero-chart{width:140%;right:-32%;opacity:.35;bottom:110px;}
+    .skyline{height:180px;opacity:.7;}
   }
   .eyebrow{
-    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;
-    color:var(--gold);border:1px solid rgba(184,150,79,.5);border-radius:999px;
-    padding:6px 13px;margin-bottom:22px;
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;
+    color:#ffd27a;border:1px solid rgba(255,120,190,.55);border-radius:999px;
+    padding:7px 15px;margin-bottom:22px;background:rgba(255,42,140,.10);
+    box-shadow:0 0 22px rgba(255,60,150,.30), inset 0 0 14px rgba(255,180,90,.18);
   }
   .hero h1{
     font-size:clamp(30px,4.4vw,50px);line-height:1.24;margin:0 0 18px;
@@ -256,6 +284,53 @@
 </header>
 
 <div class="hero">
+  <div class="neon-dots"></div>
+  <svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio=" none" aria-hidden="true">
+    <defs>
+      <linearGradient id="bld1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#241447"/><stop offset="100%" stop-color="#08030f"/>
+      </linearGradient>
+      <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#331a56"/><stop offset="100%" stop-color="#0a0416"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#bld2)">
+      <rect x="40" y="150" width="80" height="150" rx="3"/>
+      <rect x="150" y="110" width="60" height="190" rx="3"/>
+      <rect x="232" y="170" width="95" height="130" rx="3"/>
+      <rect x="352" y="90" width="70" height="210" rx="3"/>
+      <rect x="446" y="150" width="52" height="150" rx="3"/>
+      <rect x="1040" y="120" width="76" height="180" rx="3"/>
+      <rect x="1140" y="165" width="92" height="135" rx="3"/>
+      <rect x="1258" y="105" width="64" height="195" rx="3"/>
+      <rect x="1346" y="160" width="70" height="140" rx="3"/>
+    </g>
+    <g fill="url(#bld1)">
+      <rect x="520" y="185" width="120" height="115" rx="3"/>
+      <rect x="666" y="140" width="90" height="160" rx="3"/>
+      <rect x="784" y="200" width="130" height="100" rx="3"/>
+      <rect x="940" y="175" width="76" height="125" rx="3"/>
+    </g>
+    <g fill="rgba(255,214,130,.85)">
+      <rect x="58" y="170" width="6" height="6"/><rect x="76" y="190" width="6" height="6"/>
+      <rect x="94" y="170" width="6" height="6"/><rect x="163" y="130" width="6" height="6"/>
+      <rect x="181" y="156" width="6" height="6"/><rect x="199" y="130" width="6" height="6"/>
+      <rect x="250" y="192" width="6" height="6"/><rect x="286" y="214" width="6" height="6"/>
+      <rect x="368" y="112" width="6" height="6"/><rect x="396" y="140" width="6" height="6"/>
+      <rect x="459" y="172" width="6" height="6"/><rect x="1054" y="142" width="6" height="6"/>
+      <rect x="1086" y="168" width="6" height="6"/><rect x="1156" y="188" width="6" height="6"/>
+      <rect x="1272" y="128" width="6" height="6"/><rect x="1300" y="154" width="6" height="6"/>
+    </g>
+    <g fill="rgba(255,236,190,.6)">
+      <rect x="536" y="206" width="6" height="6"/><rect x="572" y="230" width="6" height="6"/>
+      <rect x="682" y="162" width="6" height="6"/><rect x="716" y="188" width="6" height="6"/>
+      <rect x="800" y="220" width="6" height="6"/><rect x="860" y="244" width="6" height="6"/>
+      <rect x="956" y="196" width="6" height="6"/>
+    </g>
+    <g fill="rgba(255,120,190,.65)">
+      <rect x="1362" y="182" width="6" height="6"/><rect x="1392" y="206" width="6" height="6"/>
+    </g>
+  </svg>
   <div class="wrap">
     <span class="eyebrow">STOCK INVESTMENT PARTNER</span>
     <h1>시장을 읽는 힘,<br>자산을 지키는 책임.</h1>
@@ -267,9 +342,9 @@
     <svg class="hero-chart" viewBox="0 0 640 260" aria-hidden="true" preserveAspectRatio="none">
       <defs>
         <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#b8964f" stop-opacity=".15"/>
-          <stop offset="45%" stop-color="#d9bd83" stop-opacity=".95"/>
-          <stop offset="100%" stop-color="#b8964f" stop-opacity=".55"/>
+          <stop offset="0%" stop-color="#ffb347" stop-opacity=".35"/>
+          <stop offset="45%" stop-color="#ffe6a8" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#ffc857" stop-opacity=".9"/>
         </linearGradient>
         <linearGradient id="goldfade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#b8964f" stop-opacity=".35"/>
